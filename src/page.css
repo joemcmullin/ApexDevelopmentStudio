@@ -47,7 +47,8 @@
  *   - Amber closing band ....... .cta-band
  *   - About page portrait ...... .about-portrait
  *   - Website gallery .......... .site-grid (web development page)
- *   - Apex app cards ........... .svc-grid.apps (Build page)
+ *   - Apex app cards ........... .svc-grid.apps, .svc.with-shot (Build page)
+ *   - Case-study hero chip ..... .hero-chip (Journey Tracker)
  */
 
 .page-hero {
@@ -671,8 +672,83 @@
 .svc .app-icon.round {
   border-radius: 50%;
 }
+/* app cards with a phone screen (Build page: Apex products and client work) */
+.svc.with-shot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px;
+  gap: 20px;
+  align-items: start;
+}
+.svc.with-shot .b {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  height: 100%;
+}
+.svc-shot {
+  width: 120px;
+  height: auto;
+  padding: 4px;
+  border-radius: 20px;
+  background: #1d1a15;
+  border: 1px solid #4a4337;
+  align-self: center;
+}
+.svc.client .tag {
+  color: #8fb3ff;
+}
+.svc-grid.apps.one {
+  grid-template-columns: minmax(0, 1fr);
+}
+.label-note {
+  color: var(--ink-2);
+  margin: 12px 0 0;
+}
+@media (max-width: 520px) {
+  .svc.with-shot {
+    grid-template-columns: 1fr;
+  }
+  .svc-shot {
+    justify-self: center;
+  }
+}
 @media (max-width: 900px) {
   .svc-grid.apps {
     grid-template-columns: 1fr;
   }
+}
+
+/* "Now in development" chip under a case-study hero (Journey Tracker) */
+.hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  margin-top: 20px;
+  padding: 8px 16px 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 178, 51, 0.4);
+  background: rgba(242, 178, 51, 0.12);
+  color: var(--ink);
+  font-size: 14px;
+  text-decoration: none;
+}
+.hero-chip:hover {
+  border-color: var(--amber);
+}
+.prose .track {
+  max-width: 440px;
+  margin: 6px 0 22px;
+}
+.prose .track .track-labels {
+  gap: 4px;
+  margin: 0;
+  max-width: none;
+}
+.prose .track .track-labels li {
+  padding-left: 0;
+}
+.prose .track .track-labels li::before {
+  content: none;
 }
