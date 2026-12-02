@@ -49,6 +49,8 @@
  *   - Numbers band ............. "numbers"
  *   - Founder and biography .... "founder" and "personal project"
  *   - "Need it built" card ..... "pipeline"
+ *   - Announcement strip ....... "news bar" (home page, above the hero)
+ *   - Apex app cards ........... "apex products" (home page, in Work)
  *   - Start a project wizard ... "project intake"
  *   - Contact band and form .... "contact"
  *   - Footer ................... "site footer"
@@ -1205,6 +1207,319 @@ details.brief:not([open]) summary .less {
 @media (max-width: 760px) {
   .pipe {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- news bar: the one-line announcement strip above the home hero ---------- */
+.newsbar {
+  border-bottom: 1px solid rgba(242, 178, 51, 0.28);
+  background: linear-gradient(
+    90deg,
+    rgba(242, 178, 51, 0.1),
+    rgba(242, 178, 51, 0.03) 60%,
+    rgba(242, 178, 51, 0.1)
+  );
+  font-size: 14px;
+}
+.newsbar .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px 28px;
+  padding-block: 11px;
+}
+.newsbar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.newsbar a:hover .go {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.newsbar .go {
+  color: var(--amber);
+  font-weight: 700;
+}
+.newsbar .tag {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.newsbar .tag.building {
+  color: var(--ok);
+}
+.newsbar .sep {
+  width: 1px;
+  height: 16px;
+  background: rgba(242, 178, 51, 0.3);
+}
+.pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--amber);
+  display: inline-block;
+  flex: none;
+  animation: pulse 2.2s ease-out infinite;
+}
+.pulse.still {
+  background: var(--ok);
+  animation: none;
+  box-shadow: 0 0 0 3px rgba(95, 209, 139, 0.15);
+}
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(242, 178, 51, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(242, 178, 51, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(242, 178, 51, 0);
+  }
+}
+@media (max-width: 760px) {
+  .newsbar .sep,
+  .newsbar .second {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
+    box-shadow: 0 0 0 3px rgba(242, 178, 51, 0.2);
+  }
+}
+
+/* ---------- apex products: the two app cards in Work, plus the client-work note ---------- */
+.products {
+  margin-top: clamp(56px, 7vw, 88px);
+  display: grid;
+  gap: 24px;
+}
+.products .head {
+  margin-bottom: 8px;
+}
+.prods {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.prod {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px;
+  gap: 24px;
+  padding: clamp(24px, 3vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--tile);
+}
+.prod.featured {
+  border-color: rgba(242, 178, 51, 0.45);
+}
+.prod.featured::before {
+  content: '';
+  position: absolute;
+  inset: -40% -30% auto auto;
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(242, 178, 51, 0.13), transparent 65%);
+  pointer-events: none;
+}
+.prod .body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.prod .meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.prod .meta img {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border-radius: 13px;
+}
+.prod .meta img.round {
+  border-radius: 50%;
+}
+.prod h3 {
+  font-size: clamp(26px, 2.8vw, 34px);
+  font-weight: 800;
+  line-height: 1.05;
+}
+.prod p {
+  color: var(--ink-2);
+  margin: 0;
+}
+.prod .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chip.next {
+  border-style: dashed;
+  border-color: var(--amber);
+  color: var(--amber);
+}
+.owner {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 6px;
+  width: fit-content;
+  background: rgba(242, 178, 51, 0.14);
+  color: var(--amber);
+}
+.status.live i {
+  background: var(--ok);
+  box-shadow: 0 0 0 4px rgba(95, 209, 139, 0.14);
+}
+.status.open {
+  color: var(--amber);
+}
+.status.open i {
+  background: var(--amber);
+  animation: pulse 2.2s ease-out infinite;
+}
+.prod .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+.prod .fine {
+  font-size: 13px;
+  color: var(--muted);
+}
+.prod .link {
+  color: var(--amber);
+  font-weight: 700;
+  text-decoration: none;
+}
+.prod .link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.phone {
+  align-self: center;
+  margin: 0;
+  padding: 5px;
+  border-radius: 24px;
+  background: #1d1a15;
+  border: 1px solid #4a4337;
+  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.9);
+}
+.phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 19px;
+}
+.track {
+  display: grid;
+  gap: 7px;
+}
+.track .row {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.track .track-bar,
+.track .track-labels {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.track .track-bar i {
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--line);
+}
+.track .track-bar i.done {
+  background: var(--ok);
+}
+.track .track-bar i.now {
+  background: linear-gradient(90deg, var(--amber), rgba(242, 178, 51, 0.35));
+}
+.track .track-labels li {
+  font-size: 12px;
+  color: var(--muted);
+}
+.track .track-labels li.on {
+  color: var(--amber);
+}
+.client-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 16px 22px;
+  border: 1px dashed #4a4337;
+  border-radius: 20px;
+  color: var(--ink-2);
+  margin: 0;
+}
+.client-note img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+.client-note b {
+  color: var(--ink);
+}
+.client-note a {
+  color: var(--amber);
+  font-weight: 700;
+  text-decoration: none;
+}
+@media (max-width: 960px) {
+  .prods {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .prod {
+    grid-template-columns: 1fr;
+  }
+  .prod .phone {
+    width: 150px;
+    justify-self: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .status.open i {
+    animation: none;
   }
 }
 
