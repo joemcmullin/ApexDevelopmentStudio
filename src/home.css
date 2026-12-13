@@ -1336,7 +1336,7 @@ details.brief:not([open]) summary .less {
   }
 }
 
-/* ---------- apex products: the two app cards in Work, plus the client-work note ---------- */
+/* ---------- apex products: the two app cards in Work ---------- */
 .products {
   margin-top: clamp(56px, 7vw, 88px);
   display: grid;
@@ -1514,30 +1514,6 @@ details.brief:not([open]) summary .less {
 }
 .track .track-labels li.on {
   color: var(--amber);
-}
-.client-note {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 16px;
-  padding: 16px 22px;
-  border: 1px dashed #4a4337;
-  border-radius: 20px;
-  color: var(--ink-2);
-  margin: 0;
-}
-.client-note img {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-}
-.client-note b {
-  color: var(--ink);
-}
-.client-note a {
-  color: var(--amber);
-  font-weight: 700;
-  text-decoration: none;
 }
 @media (max-width: 960px) {
   .prods {
