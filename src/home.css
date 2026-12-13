@@ -248,6 +248,42 @@ h3 {
 .btn-amber:hover {
   background: #ffc24a;
 }
+/* Official store badges (Apple black, Google Play full colour). Artwork is
+   used unaltered and both are drawn 48px tall, so they match. Apple's
+   minimum is 40px; Google asks for at least 28px and for its badge to be
+   at least as large as Apple's. Leave a quarter of the badge height clear
+   around each. */
+.store-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+.store-badges.stack {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 4px;
+}
+.store-badge {
+  display: inline-block;
+  line-height: 0;
+  border-radius: 8px;
+}
+.store-badge img {
+  display: block;
+  width: auto;
+  height: 48px;
+}
+.store-badge:hover {
+  opacity: 0.88;
+}
+.legal-marks {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
 .btn-ghost {
   border-color: #3a352c;
   color: var(--ink);
@@ -1878,7 +1914,7 @@ form.msg {
 }
 .foot-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr));
   gap: 32px;
   padding-block: 48px 32px;
 }
