@@ -249,9 +249,10 @@ h3 {
   background: #ffc24a;
 }
 /* Official store badges (Apple black, Google Play full colour). Artwork is
-   used unaltered. The Apple badge is 44px tall; the Google Play file carries
-   its own clear space, so it is drawn 52px tall to show a badge at least as
-   large as Apple's. Never go below 28px tall. */
+   used unaltered and both are drawn 48px tall, so they match. Apple's
+   minimum is 40px; Google asks for at least 28px and for its badge to be
+   at least as large as Apple's. Leave a quarter of the badge height clear
+   around each. */
 .store-badges {
   display: flex;
   flex-wrap: wrap;
@@ -272,12 +273,7 @@ h3 {
 .store-badge img {
   display: block;
   width: auto;
-}
-.store-badge.apple img {
-  height: 44px;
-}
-.store-badge.play img {
-  height: 52px;
+  height: 48px;
 }
 .store-badge:hover {
   opacity: 0.88;
