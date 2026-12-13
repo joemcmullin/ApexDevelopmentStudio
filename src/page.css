@@ -673,7 +673,7 @@
 .svc .app-icon.round {
   border-radius: 50%;
 }
-/* app cards with a phone screen (Build page: Apex products and client work) */
+/* app cards with a phone screen (Build page: Apex products) */
 .svc.with-shot {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 120px;
@@ -695,9 +695,6 @@
   background: #1d1a15;
   border: 1px solid #4a4337;
   align-self: center;
-}
-.svc.client .tag {
-  color: #8fb3ff;
 }
 .svc-grid.apps.one {
   grid-template-columns: minmax(0, 1fr);
