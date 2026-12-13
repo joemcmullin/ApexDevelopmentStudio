@@ -727,10 +727,6 @@
   gap: 12px;
   margin: 6px 0 22px;
 }
-.prose .store-row .btn {
-  color: var(--paper-ink);
-  text-decoration: none;
-}
 
 /* "Now on Google Play" chip under a case-study hero (Journey Tracker) */
 .hero-chip {
