@@ -248,6 +248,11 @@ h3 {
 .btn-amber:hover {
   background: #ffc24a;
 }
+/* Compact button, for a pair of store links inside a product card */
+.btn-sm {
+  padding: 10px 16px;
+  font-size: 14px;
+}
 .btn-ghost {
   border-color: #3a352c;
   color: var(--ink);
@@ -1878,7 +1883,7 @@ form.msg {
 }
 .foot-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr));
   gap: 32px;
   padding-block: 48px 32px;
 }

@@ -49,6 +49,7 @@
  *   - Website gallery .......... .site-grid (web development page)
  *   - Apex app cards ........... .svc-grid.apps, .svc.with-shot (Build page)
  *   - Case-study hero chip ..... .hero-chip (Journey Tracker)
+ *   - Case-study store buttons . .store-row (Journey Tracker)
  */
 
 .page-hero {
@@ -719,7 +720,19 @@
   }
 }
 
-/* "Now in development" chip under a case-study hero (Journey Tracker) */
+/* App Store and Google Play buttons inside case-study prose (Journey Tracker) */
+.prose .store-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 6px 0 22px;
+}
+.prose .store-row .btn {
+  color: var(--paper-ink);
+  text-decoration: none;
+}
+
+/* "Now on Google Play" chip under a case-study hero (Journey Tracker) */
 .hero-chip {
   display: inline-flex;
   align-items: center;
