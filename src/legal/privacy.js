@@ -47,6 +47,9 @@
  *   src/analytics.js). Changed "The short version", the analytics and
  *   browser storage bullets, and the bullet labels' punctuation in "What
  *   this website collects". Not yet attorney-reviewed.
+ *   2026-12-23: Plaid removed from "Clients and our own business records".
+ *   Bank transactions are imported from files the company downloads. Not yet
+ *   attorney-reviewed.
  *   The disclosures track what the site really does, so if its third
  *   parties change (a new font host, a different form service, a change to
  *   what analytics.js collects), this page must be updated with it.
@@ -92,7 +95,7 @@ const SECTIONS = [
     h: 'CLIENTS AND OUR OWN BUSINESS RECORDS',
     body: [
       'When we do paid work for a client, we keep the client’s name, contact person, email address and postal address so we can send invoices and correspond. Invoices go out by email through Google Workspace, and payments arrive by Zelle or check into our business bank account. We use these details only to bill and work with that client.',
-      'We keep our own books in internal software that runs only on our own computer. That software connects our own Wells Fargo business accounts through Plaid so their transactions flow into our books. Plaid only ever sees our company’s accounts. We never connect, request or store the bank accounts of app users, website visitors or clients.',
+      'We keep our own books in internal software that runs only on our own computer. We download transaction files for our own Wells Fargo business accounts from the bank and import them into that software ourselves. No outside service connects to those accounts for us. We never connect, request or store the bank accounts of app users, website visitors or clients.',
       'We keep financial records, invoices and client billing details for seven years after the tax year ends, because tax law requires it, and then delete them. Messages from people who did not become clients are deleted after two years. A client may ask what we hold, ask for a copy or ask us to delete it, as described under Your Rights, and we keep only what the law requires us to keep.',
     ],
   },
@@ -119,7 +122,7 @@ const SECTIONS = [
 
 export const PAGE = {
   title: 'Privacy',
-  updated: '21 October 2026',
+  updated: '23 December 2026',
   lede: 'Apex Development Studio LLC builds applications that keep your information on your own device. This page explains exactly what that means, what the few exceptions are, and who else is involved when you use this website.',
   sections: SECTIONS,
 }
