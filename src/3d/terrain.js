@@ -452,7 +452,7 @@ export function startTerrain(hero, { onPlant, onGiveUp }) {
     lean.tx = ((e.clientX - r.left) / W) * 2 - 1
     lean.ty = 1 - ((e.clientY - r.top) / H) * 2
     // the summit stands under the pointer, from one edge of the hero to the other,
-    // held in a little so its mark never leaves the screen
+    // held in a little so its mark stays in sight
     const c = camera || frame()
     summit.tz = Math.max(-1.6, Math.min(1.2, -1.2 * lean.ty))
     const mid = [0, 0.8, summit.tz],
