@@ -62,6 +62,7 @@ import {
   multiply,
   norm,
   cross,
+  dot,
   sub,
 } from './gl.js'
 
@@ -69,7 +70,7 @@ const HEIGHT = 2.9
 const STEP = 0.115
 const LOW = 21
 const PULSE = 7
-const HALF_X = 11 // the ground reaches this far left and right of the summit
+const HALF_X = 17 // the ground reaches this far left and right of the summit
 const FAR_Z = -11 // and this far back
 const NEAR_Z = 5.5 // and this far forward
 const num = (n) => n.toFixed(3) // numbers written into shader code need a decimal point
@@ -120,9 +121,12 @@ uniform mat4 uView;
 out vec3 vAt; out vec3 vNormal;
 ${FIELD}
 void main(){
-  float e = .035, h = ground(aAt);
-  vNormal = vec3(h-ground(aAt+vec2(e,0)), e, h-ground(aAt+vec2(0,e)));
-  vAt = vec3(aAt.x,h,aAt.y);
+  // the grid is finest in the middle. Slide that part along with the summit.
+  float u = aAt.x/${num(HALF_X)};
+  vec2 p = vec2(aAt.x+uSummit.x*(1.-u*u)*(1.-u*u),aAt.y);
+  float e = .035, h = ground(p);
+  vNormal = vec3(h-ground(p+vec2(e,0)), e, h-ground(p+vec2(0,e)));
+  vAt = vec3(p.x,h,p.y);
   gl_Position = uView*vec4(vAt,1);
 }`
 
@@ -158,11 +162,10 @@ void main(){
   lines += AMBER*(every*.8+.05)*ring*near;
   vec3 c = land+lines;
   // fade into the page: with distance, at the edges of the ground, and behind the headline
-  float away = distance(vAt.xz,vec2(0.));
-  float seen = (1.-smoothstep(5.5,10.5,away))*smoothstep(${num(NEAR_Z)},${num(NEAR_Z - 2.5)},vAt.z);
+  float seen = (1.-smoothstep(5.5,10.5,length(vAt.xz*vec2(.62,1.))))*smoothstep(${num(NEAR_Z)},${num(NEAR_Z - 2.5)},vAt.z);
   vec2 s = gl_FragCoord.xy/uSize;
   float copy = uPhone>.5 ? smoothstep(.60,.34,s.y) : smoothstep(.30,.66,s.x+.10*(1.-s.y));
-  c = mix(STAGE,c,mix(uPhone>.5?.16:.30,1.,copy));
+  c = mix(STAGE,c,mix(uPhone>.5?.16:.30+.22*near,1.,copy));
   color = vec4(c*seen,seen);
 }`
 
@@ -256,7 +259,7 @@ export function startTerrain(hero, { onPlant, onGiveUp }) {
   const mark = program(gl, MARK_VERTEX, MARK_FRAGMENT)
 
   const small = matchMedia('(max-width: 700px)').matches
-  const NX = small ? 150 : 260,
+  const NX = small ? 150 : 340,
     NZ = small ? 150 : 210
   const at = new Float32Array((NX + 1) * (NZ + 1) * 2),
     index = []
@@ -265,7 +268,7 @@ export function startTerrain(hero, { onPlant, onGiveUp }) {
       // points sit closer together near the summit, where the shape is busiest
       const u = (i / NX) * 2 - 1,
         v = j / NZ
-      at[k++] = HALF_X * u * (0.45 + 0.55 * u * u)
+      at[k++] = HALF_X * u * (0.3 + 0.7 * u * u)
       at[k++] = mix(FAR_Z, NEAR_Z, 1 - Math.pow(1 - v, 1.35))
       if (i < NX && j < NZ) {
         const n = j * (NX + 1) + i
@@ -448,11 +451,15 @@ export function startTerrain(hero, { onPlant, onGiveUp }) {
     const r = hero.getBoundingClientRect()
     lean.tx = ((e.clientX - r.left) / W) * 2 - 1
     lean.ty = 1 - ((e.clientY - r.top) / H) * 2
-    // the summit follows, but stays clear of the headline
-    const g = groundAt(e.clientX, e.clientY)
-    if (!g) return
-    summit.tx = Math.max(-0.7, Math.min(1.5, g[0] * 0.45))
-    summit.tz = Math.max(-1.3, Math.min(1, g[1] * 0.35))
+    // the summit stands under the pointer, from one edge of the hero to the other,
+    // held in a little so its mark never leaves the screen
+    const c = camera || frame()
+    summit.tz = Math.max(-1.6, Math.min(1.2, -1.2 * lean.ty))
+    const mid = [0, 0.8, summit.tz],
+      depth = dot(c.look.z, sub(c.eye, mid)),
+      across = ((lean.tx * 0.9 - c.shift[0]) * c.aspect * depth) / c.f
+    const reach = (across - dot(c.look.x, sub(mid, c.eye))) / c.look.x[0]
+    summit.tx = Math.max(-HALF_X * 0.7, Math.min(HALF_X * 0.7, reach))
   }
   const leave = () => {
     summit.tx = summit.tz = lean.tx = lean.ty = 0

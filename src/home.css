@@ -44,7 +44,7 @@
  *   - Hero ..................... "hero: amber contour map" (the map itself is
  *                                drawn by home.js)
  *   - Scrolling word strip ..... "ticker" (speed: 40s on .ticker .track)
- *   - HINA work tile ........... "work tiles"
+ *   - HINA card and map ........ "work tiles"
  *   - Advisory columns ......... "capabilities"
  *   - Numbers band ............. "numbers"
  *   - Founder and biography .... "founder" and "personal project"
@@ -68,7 +68,7 @@
 :root {
   /* Colors. Change a color here and it changes everywhere it is used. */
   --stage: #0c0b09; /* page background */
-  --stage-2: #15130f; /* raised panels (the biography box) */
+  --stage-2: #15130f; /* raised panels */
   --tile: #100e0b; /* one surface for every tile and card */
   --line: #2a2620; /* hairline borders and dividers */
   --ink: #f3eee4; /* main text */
@@ -763,42 +763,222 @@ section {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.visual {
-  position: relative;
-  min-height: 460px;
-  overflow: hidden;
-  background: radial-gradient(60% 60% at 50% 55%, rgba(242, 178, 51, 0.1), transparent 72%);
-}
-@media (max-width: 900px) {
-  .project {
-    grid-template-columns: 1fr;
-  }
-  .visual {
-    order: -1;
-    min-height: 420px;
-  }
-}
 
-/* HINA tile: a recording of the real site scrolling itself (played by home.js) */
-.site-visual {
-  background: #fefefe;
+/* HINA map: the globe fills the card, the words sit over its left side, and the
+   place buttons run along the bottom (hina-map.js, 3d/globe.js) */
+.hina-map {
+  display: block;
+  min-height: 720px;
+  background: #07090d;
 }
-.site-visual video {
+.map-stage,
+.map-tags {
+  position: absolute;
+  inset: 0;
+}
+.map-stage img,
+.map-stage canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: center top;
+  display: block;
+  object-fit: cover;
+}
+.map-stage canvas {
+  cursor: grab;
+  touch-action: pan-y;
+}
+.map-stage canvas:active {
+  cursor: grabbing;
+}
+.hina-map.is-3d .map-stage img {
+  visibility: hidden;
+}
+/* shade behind the words, so they stay readable over any part of the globe */
+.hina-map::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+      90deg,
+      rgba(7, 9, 13, 0.92),
+      rgba(7, 9, 13, 0.8) 32%,
+      rgba(7, 9, 13, 0) 54%
+    ),
+    linear-gradient(0deg, rgba(7, 9, 13, 0.92), rgba(7, 9, 13, 0) 34%);
+  pointer-events: none;
+}
+.hina-map .copy {
+  max-width: 470px;
+  pointer-events: none;
+}
+.hina-map .copy a {
+  pointer-events: auto;
+}
+.map-tags {
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  display: none;
+}
+.is-3d .map-tags {
   display: block;
 }
-.site-visual {
-  cursor: default;
+.map-tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+/* a stalk of light standing on the spot, with the name on top */
+.map-tag::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  bottom: 0;
+  width: 2px;
+  height: 30px;
+  background: linear-gradient(0deg, var(--amber), rgba(242, 178, 51, 0.25));
+}
+.map-tag::after {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff3d6;
+  box-shadow: 0 0 0 4px rgba(242, 178, 51, 0.35);
+}
+.map-tag b,
+.map-tag i {
+  position: absolute;
+  left: 0;
+  bottom: 32px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: rgba(7, 9, 13, 0.8);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1.4;
+}
+.map-tag:hover b {
+  color: var(--amber);
+}
+/* whole map: country names. Up close: the towns of the chosen place. */
+.map-tag i,
+.map-tag.town-only,
+.close .map-tag b {
+  display: none;
+}
+.close .map-tag.on {
+  display: block;
+}
+.close .map-tag.on i {
+  display: block;
+}
+.close .map-tag:not(.on) {
+  opacity: 0.45;
+}
+.map-tag.off {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+.map-panel {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0 clamp(28px, 4vw, 52px) clamp(20px, 2.4vw, 30px);
+  display: grid;
+  gap: 14px;
+  pointer-events: none;
+}
+.map-places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.map-places button {
+  pointer-events: auto;
+  min-height: 40px;
+  padding: 7px 15px;
+  border: 1px solid #4a4337;
+  border-radius: 999px;
+  background: rgba(7, 9, 13, 0.78);
+  color: var(--ink-2);
+  font: 600 14px/1.3 var(--f-body);
+  cursor: pointer;
+}
+.map-places button:hover {
+  color: var(--ink);
+  border-color: var(--ink-2);
+}
+.map-places button[aria-pressed='true'] {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--paper-ink);
+}
+/* every text sits in the same spot, so the card keeps one height */
+.map-info {
+  min-height: 78px;
+}
+.map-info p {
+  max-width: 78ch;
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+.map-info b {
+  display: block;
+  color: var(--amber);
+  font-size: 14px;
+}
+.map-panel small {
+  color: var(--muted);
+  font-size: 12px;
 }
 @media (max-width: 900px) {
-  .site-visual {
+  /* phones and tablets: the globe first, then the buttons, then the words */
+  .hina-map {
+    display: flex;
+    flex-direction: column;
     min-height: 0;
-    aspect-ratio: 800/840;
+  }
+  .hina-map::before {
+    display: none;
+  }
+  .map-stage,
+  .map-tags {
+    inset: 0 0 auto;
+    height: min(112vw, 560px);
+  }
+  .map-stage {
+    position: relative;
+  }
+  .map-stage img {
+    object-position: 100% 0; /* the globe is on the right of the still picture */
+  }
+  .map-panel {
+    position: static;
+    padding: 18px clamp(20px, 4vw, 36px) 0;
+  }
+  .map-info {
+    min-height: 124px;
+  }
+  .hina-map .copy {
+    order: 3;
+    max-width: none;
+    padding: 28px clamp(20px, 4vw, 36px) 32px;
   }
 }
 
@@ -962,7 +1142,8 @@ section {
   }
 }
 
-/* ---------- founder: heading, "Joe McMullin" card and the Biography panel ---------- */
+/* ---------- founder: heading and "Joe McMullin" card. The rules from .cols on
+   dress the full biography on the About page. ---------- */
 .founder-head {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
@@ -1013,78 +1194,6 @@ section {
   }
 }
 
-details.brief {
-  margin-top: 48px;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  background: var(--stage-2);
-  overflow: hidden;
-}
-details.brief summary {
-  list-style: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 22px clamp(20px, 3vw, 32px);
-}
-details.brief summary::-webkit-details-marker {
-  display: none;
-}
-details.brief summary .t {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-details.brief summary .t b {
-  font-size: 19px;
-}
-details.brief summary .t span {
-  font-family: var(--f-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-details.brief summary .toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 700;
-  color: var(--amber);
-  white-space: nowrap;
-}
-details.brief summary .toggle i {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  border: 1px solid var(--amber);
-  display: grid;
-  place-items: center;
-  font-style: normal;
-  transition: transform 0.3s;
-}
-details.brief[open] summary .toggle i {
-  transform: rotate(45deg);
-}
-details.brief[open] summary .more {
-  display: none;
-}
-details.brief:not([open]) summary .less {
-  display: none;
-}
-.brief-body {
-  padding: 8px clamp(20px, 3vw, 32px) clamp(24px, 3vw, 36px);
-  border-top: 1px solid var(--line);
-}
-.brief-body .lead {
-  font-size: clamp(18px, 1.6vw, 21px);
-  line-height: 1.55;
-  color: var(--ink);
-  max-width: 70ch;
-  margin: 24px 0 36px;
-}
 .cols {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1162,7 +1271,7 @@ details.brief:not([open]) summary .less {
   margin-top: 28px;
 }
 
-/* personal project: drifting Milky Way panorama (also used on the About page) */
+/* personal project: drifting Milky Way panorama (About page) */
 .personal {
   display: block;
   margin-top: 36px;
@@ -1188,16 +1297,9 @@ details.brief:not([open]) summary .less {
   max-width: none;
   transform: translate(0, -50%);
   /* pans across in 70 seconds, then back. --pano-w (the frame width) is set by
-     home.js and page.js. */
+     page.js. */
   animation: drift 70s ease-in-out infinite alternate;
   transform-origin: 50% 50%;
-}
-.pano canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
 }
 .pano::after {
   content: '';

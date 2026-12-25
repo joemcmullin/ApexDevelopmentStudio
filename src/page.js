@@ -38,11 +38,6 @@
  *   - Inner page styles ...... page.css
  *   - Shared styles .......... home.css
  *   - Forms .................. forms.js
- *
- * NOTE
- *   about/index.html has a <canvas id="twinkle"> over its panorama, but
- *   nothing draws on it here, so the About panorama drifts without the
- *   twinkling stars. Only the home page (home.js) draws them.
  */
 
 import './home.css'

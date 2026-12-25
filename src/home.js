@@ -30,14 +30,10 @@
  *                             and a click or tap plants up to 5 extra peaks.
  *        App cards .......... the phones in the Apex products cards turn in
  *                             3D as the page scrolls (phones.js).
- *     2. HINA tile .......... plays the recording of hinapacific.org while the
- *                             tile is on screen. Hovering, or pressing and
- *                             holding on a phone, pauses it for reading.
- *     3. Biography .......... the "Read more" panel closes itself once the
- *                             reader scrolls past it.
- *     4. Photography tile ... sizes the Milky Way panorama's drift and draws
- *                             the twinkling stars over it.
- *     5. Numbers band ....... the 22 / 18 / 3 / 6 figures spin in like slot
+ *     2. HINA map ........... a 3D globe of East Asia and the Pacific
+ *                             (3d/globe.js) with a button for each place
+ *                             (hina-map.js).
+ *     3. Numbers band ....... the 22 / 18 / 3 / 6 figures spin in like slot
  *                             reels and land on the real numbers.
  *   It also starts the contact form (forms.js) and the phone menu (nav.js).
  *
@@ -47,9 +43,8 @@
  *
  * DEPENDS ON
  *   home.css (loaded from here), flat-map.js, 3d/terrain.js, phones.js,
- *   forms.js, nav.js, analytics.js, and these elements in index.html: #hero,
- *   #topo, #legend, .prod .phone, #hinaVideo, #hinaVisual, #founder, #brief,
- *   .pano, #twinkle and .nums.
+ *   hina-map.js, forms.js, nav.js, analytics.js, and these elements in
+ *   index.html: #hero, #topo, #legend, .prod .phone, #hinaMap and .nums.
  *
  * HOW TO EDIT
  *   - The numbers ............ type them in the .nums band in index.html. The
@@ -58,19 +53,19 @@
  *                              is in the hero section below.
  *   - The mountain ........... 3d/terrain.js. The flat stand-in is flat-map.js.
  *   - Reel speed ............. SPEED and LOOPS in the numbers section.
- *   - HINA video ............. public/media/hina-scroll.mp4 and
- *                              hina-poster.webp, named in index.html.
+ *   - HINA places ............ the buttons and texts in #hinaMap, index.html.
  *
  * ACCESSIBILITY
  *   Visitors who ask their device for reduced motion get still versions: a
- *   static contour map, flat phone pictures, the HINA poster image in place of
- *   the video, a still panorama with no stars, and the numbers shown plainly. Screen readers
+ *   static contour map, flat phone pictures, a globe that jumps between places
+ *   and never moves by itself, and the numbers shown plainly. Screen readers
  *   hear each number once, from a hidden copy, not the spinning digits.
  */
 
 import './home.css'
 import { startFlatMap } from './flat-map.js'
 import { startPhones } from './phones.js'
+import { startHinaMap } from './hina-map.js'
 import { initForms } from './forms.js'
 import { initNav } from './nav.js'
 import { startAnalytics } from './analytics.js'
@@ -107,139 +102,8 @@ import { startAnalytics } from './analytics.js'
   /* ================= app cards: the phones turn in 3D ================= */
   startPhones(document.querySelectorAll('.prod .phone'))
 
-  /* ================= HINA: a recording of the real site scrolling itself ================= */
-  ;(function hina() {
-    const v = document.getElementById('hinaVideo')
-    if (reduce) return // reduced motion keeps the still poster
-    // Plays while on screen. Hovering (or pressing and holding on a phone) holds the page still
-    // for reading.
-    let inView = false,
-      holding = false
-    const sync = () => {
-      if (inView && !holding) v.play().catch(() => {})
-      else v.pause()
-    }
-    new IntersectionObserver(
-      (e) => {
-        inView = e[0].isIntersecting
-        if (inView && v.preload === 'none') {
-          v.preload = 'auto'
-          v.load()
-        }
-        sync()
-      },
-      { threshold: 0.2 },
-    ).observe(v)
-    const box = document.getElementById('hinaVisual')
-    // always show the page's full width: fill the tile when it is wider than the video,
-    // otherwise fit the whole video (the strips above and below match the page's white)
-    const VA = 800 / 840
-    const fit = () => {
-      const r = box.getBoundingClientRect()
-      v.style.objectFit = r.width / r.height >= VA ? 'cover' : 'contain'
-    }
-    new ResizeObserver(fit).observe(box)
-    fit()
-    box.addEventListener('pointerenter', (e) => {
-      if (e.pointerType === 'mouse') {
-        holding = true
-        sync()
-      }
-    })
-    box.addEventListener('pointerleave', () => {
-      holding = false
-      sync()
-    })
-    box.addEventListener('pointerdown', (e) => {
-      if (e.pointerType !== 'mouse') {
-        holding = true
-        sync()
-      }
-    })
-    box.addEventListener('pointerup', (e) => {
-      if (e.pointerType !== 'mouse') {
-        holding = false
-        sync()
-      }
-    })
-    box.addEventListener('pointercancel', () => {
-      holding = false
-      sync()
-    })
-  })()
-
-  /* ================= biography: closes itself once the reader scrolls away ================= */
-  ;(function bio() {
-    const brief = document.getElementById('brief')
-    new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting || !brief.open) return
-        const above = brief.getBoundingClientRect().bottom <= 0 // the reader scrolled on past it, down the page
-        const after = document.getElementById('founder').nextElementSibling
-        const before = after.getBoundingClientRect().top
-        brief.open = false
-        // keep what the reader is looking at still: undo any shift (browsers that anchor scrolling shift less, or none)
-        if (above) {
-          const moved = after.getBoundingClientRect().top - before
-          if (moved) window.scrollBy({ top: moved, behavior: 'instant' })
-        }
-      },
-      { threshold: 0 },
-    ).observe(brief)
-  })()
-
-  /* ================= personal project: panorama drift + twinkle ================= */
-  ;(function pano() {
-    // the biography's drifting panorama pans across its own frame width
-    document.querySelectorAll('.pano').forEach((el) => {
-      const setW = () => el.style.setProperty('--pano-w', el.clientWidth + 'px')
-      new ResizeObserver(setW).observe(el)
-      setW()
-    })
-    const box = document.querySelector('.pano')
-    if (reduce) return
-    const cv = document.getElementById('twinkle'),
-      c = cv.getContext('2d')
-    let w = 0,
-      h = 0,
-      stars = [],
-      on = false
-    const size = () => {
-      const d = Math.min(devicePixelRatio || 1, 2)
-      w = box.clientWidth
-      h = box.clientHeight
-      cv.width = w * d
-      cv.height = h * d
-      c.setTransform(d, 0, 0, d, 0, 0)
-      stars = Array.from({ length: Math.round((w * h) / 2600) }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h * 0.7,
-        r: Math.random() * 1.1 + 0.3,
-        s: Math.random() * 2 + 0.6,
-        p: Math.random() * 6.3,
-      }))
-    }
-    new ResizeObserver(size).observe(box)
-    new IntersectionObserver((e) => {
-      on = e[0].isIntersecting
-    }).observe(box)
-    ;(function tick(t) {
-      if (on && !document.hidden) {
-        c.clearRect(0, 0, w, h)
-        for (const st of stars) {
-          const a = Math.max(0, Math.sin(t * 0.001 * st.s + st.p))
-          if (a < 0.55) continue
-          c.globalAlpha = (a - 0.55) * 1.6
-          c.fillStyle = '#FFF4D6'
-          c.beginPath()
-          c.arc(st.x, st.y, st.r, 0, 6.283)
-          c.fill()
-        }
-        c.globalAlpha = 1
-      }
-      requestAnimationFrame(tick)
-    })(0)
-  })()
+  /* ================= HINA: the 3D globe and its places ================= */
+  startHinaMap(document.getElementById('hinaMap'))
 
   /* ================= numbers: slot-reel digits =================
      Each digit becomes a reel. Reels spin while the band scrolls into view,
