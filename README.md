@@ -85,6 +85,7 @@ npm run format     # tidy the code with Prettier (format:check only reports)
 | Product | Status | Link |
 |---|---|---|
 | **Journey Tracker** | Live on the App Store (iPhone, iPad, Mac) and Google Play (Android) | [journeytracker.app](https://journeytracker.app) |
+| **Credential Case** | Live on the App Store (iPhone, iPad); pending on Google Play (Android) | [credentialcase.app](https://credentialcase.app) |
 | **Gleaming Beacon** | Coming soon (iOS and Android) | [gleamingbeacon.com](https://gleamingbeacon.com) |
 | **HINA** | Client website | [hinapacific.org](https://hinapacific.org) |
 
