@@ -51,6 +51,7 @@
  *   - "Need it built" card ..... "pipeline"
  *   - Announcement strip ....... "news bar" (home page, above the hero)
  *   - Apex app cards ........... "apex products" (home page, in Work)
+ *   - Phone frames, flat and 3D  .phone, in "apex products"
  *   - Start a project wizard ... "project intake"
  *   - Contact band and form .... "contact"
  *   - Footer ................... "site footer"
@@ -562,6 +563,50 @@ html.menu-open {
   color: var(--muted);
   pointer-events: none;
   text-align: right;
+  /* keeps the hint readable over the contour lines */
+  padding: 4px 10px;
+  margin: 0 -10px -4px;
+  border-radius: 6px;
+  background: rgba(12, 11, 9, 0.78);
+}
+
+/* the word beside the 3D summit (3d/terrain.js moves it) */
+.summit-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  pointer-events: none;
+}
+/* the glow in the sky behind the mountain */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    58% 70% at 74% 44%,
+    rgba(242, 178, 51, 0.13),
+    rgba(242, 178, 51, 0) 70%
+  );
+  pointer-events: none;
+}
+/* phones and small tablets: open space under the text, so the mountain has somewhere to
+   stand (3d/terrain.js and flat-map.js switch at the same width) */
+@media (max-width: 899px) {
+  .hero .wrap {
+    padding-bottom: 330px;
+  }
+  .hero::before {
+    background: radial-gradient(
+      90% 34% at 56% 78%,
+      rgba(242, 178, 51, 0.15),
+      rgba(242, 178, 51, 0) 72%
+    );
+  }
 }
 
 /* ---------- ticker ---------- */
@@ -1473,6 +1518,33 @@ details.brief:not([open]) summary .less {
   width: 100%;
   height: auto;
   border-radius: 19px;
+}
+/* once phones.js has laid the 3D phone on top, the flat frame steps aside. The
+   picture stays in the page for screen readers. */
+.phone.is-3d {
+  position: relative;
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+.phone.is-3d img {
+  opacity: 0;
+}
+.phone canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.phone.can-drag {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.phone.can-drag:active {
+  cursor: grabbing;
 }
 .track {
   display: grid;

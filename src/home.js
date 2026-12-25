@@ -24,9 +24,12 @@
  * WHAT THIS FILE IS
  *   The home page's animations and interactions, in the order they appear in
  *   this file:
- *     1. Hero contour map ... the amber topographic map behind the headline.
- *                             Its summit follows the pointer, and a click or
- *                             tap plants up to 5 extra peaks.
+ *     1. Hero mountain ...... the contour map behind the headline, in 3D
+ *                             (3d/terrain.js) with a flat stand-in
+ *                             (flat-map.js). Its summit follows the pointer,
+ *                             and a click or tap plants up to 5 extra peaks.
+ *        App cards .......... the phones in the Apex products cards turn in
+ *                             3D as the page scrolls (phones.js).
  *     2. HINA tile .......... plays the recording of hinapacific.org while the
  *                             tile is on screen. Hovering, or pressing and
  *                             holding on a phone, pauses it for reading.
@@ -43,272 +46,68 @@
  *   page.js instead.
  *
  * DEPENDS ON
- *   home.css (loaded from here), forms.js, nav.js, analytics.js, and these elements in
- *   index.html: #hero, #topo, #legend, #hinaVideo, #hinaVisual, #founder,
- *   #brief, .pano, #twinkle and .nums.
+ *   home.css (loaded from here), flat-map.js, 3d/terrain.js, phones.js,
+ *   forms.js, nav.js, analytics.js, and these elements in index.html: #hero,
+ *   #topo, #legend, .prod .phone, #hinaVideo, #hinaVisual, #founder, #brief,
+ *   .pano, #twinkle and .nums.
  *
  * HOW TO EDIT
  *   - The numbers ............ type them in the .nums band in index.html. The
  *                              reels read them from the page.
  *   - Hero hint text ......... #legend in index.html. The "Peak planted" text
  *                              is in the hero section below.
- *   - Where the summit rests . HOME below (0 to 1, across and down the hero).
- *   - Map detail ............. CELL below. Bigger cells are coarser and
- *                              lighter on the processor.
+ *   - The mountain ........... 3d/terrain.js. The flat stand-in is flat-map.js.
  *   - Reel speed ............. SPEED and LOOPS in the numbers section.
  *   - HINA video ............. public/media/hina-scroll.mp4 and
  *                              hina-poster.webp, named in index.html.
  *
  * ACCESSIBILITY
  *   Visitors who ask their device for reduced motion get still versions: a
- *   static contour map, the HINA poster image in place of the video, a still
- *   panorama with no stars, and the numbers shown plainly. Screen readers
+ *   static contour map, flat phone pictures, the HINA poster image in place of
+ *   the video, a still panorama with no stars, and the numbers shown plainly. Screen readers
  *   hear each number once, from a hidden copy, not the spinning digits.
  */
 
 import './home.css'
+import { startFlatMap } from './flat-map.js'
+import { startPhones } from './phones.js'
 import { initForms } from './forms.js'
 import { initNav } from './nav.js'
 import { startAnalytics } from './analytics.js'
 ;(() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
 
-  /* ================= hero: amber contour map ================= */
+  /* ================= hero: the 3D mountain, or the flat contour map ================= */
   const hero = document.getElementById('hero')
-  const cv = document.getElementById('topo'),
-    ctx = cv.getContext('2d')
-  // Coarser grid on phones: the field is recomputed every frame, so cell count is the CPU cost.
-  const CELL = matchMedia('(max-width: 700px)').matches ? 14 : 9
-  let W = 0,
-    H = 0,
-    cols,
-    rows,
-    F,
-    noise
-  // The fixed hills that shape the map: [across, down, spread, height], with
-  // across and down from 0 to 1 over the hero.
-  const hills = [
-    [0.08, 0.85, 0.22, 0.38],
-    [0.3, 0.12, 0.18, 0.24],
-    [0.9, 0.8, 0.25, 0.4],
-    [0.58, 0.98, 0.2, 0.28],
-    [0.98, 0.12, 0.16, 0.24],
-  ]
-  const peaks = [] // peaks planted by clicks or taps, at most 5 (oldest goes first)
-  // Where the summit rests when the pointer is away: 78% across, halfway down.
-  const HOME = { x: 0.78, y: 0.5 }
-  // The summit eases toward its target (tx, ty, th) every frame. h is its height.
-  const summit = { x: HOME.x, y: HOME.y, tx: HOME.x, ty: HOME.y, h: 1.3, th: 1.3 }
-  let heroVisible = true
-
-  function resize() {
-    const r = hero.getBoundingClientRect()
-    const dpr = Math.min(devicePixelRatio || 1, 2)
-    W = r.width
-    H = r.height
-    cv.width = W * dpr
-    cv.height = H * dpr
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-    cols = Math.ceil(W / CELL) + 1
-    rows = Math.ceil(H / CELL) + 1
-    F = new Float32Array(cols * rows)
-    noise = new Float32Array(cols * rows)
-    for (let j = 0; j < rows; j++)
-      for (let i = 0; i < cols; i++) {
-        const x = (i * CELL) / W,
-          y = (j * CELL) / H
-        noise[j * cols + i] =
-          0.05 * Math.sin(x * 11 + y * 3) +
-          0.04 * Math.sin(y * 13 - x * 5 + 1.3) +
-          0.03 * Math.sin((x + y) * 21)
-      }
-    drawTopo(performance.now())
-  }
-  new IntersectionObserver((e) => {
-    heroVisible = e[0].isIntersecting
-  }).observe(hero)
-
-  hero.addEventListener('pointermove', (e) => {
-    const r = hero.getBoundingClientRect()
-    summit.tx = (e.clientX - r.left) / W
-    summit.ty = (e.clientY - r.top) / H
-    summit.th = 1.45
-  })
-  hero.addEventListener('pointerleave', () => {
-    summit.th = 1.3
-    summit.tx = HOME.x
-    summit.ty = HOME.y
-  })
-  hero.addEventListener('click', (e) => {
-    if (e.target.closest('a,button')) return
-    const r = hero.getBoundingClientRect()
-    peaks.push([(e.clientX - r.left) / W, (e.clientY - r.top) / H, 0, 0.8])
-    if (peaks.length > 5) peaks.shift()
-    document.getElementById('legend').textContent = 'Peak planted · ' + peaks.length + ' of 5'
-    if (reduce) {
-      peaks[peaks.length - 1][2] = 0.8
-      drawTopo(0)
-    }
-  })
-
-  function field(t) {
-    const asp = W / H
-    for (let j = 0; j < rows; j++) {
-      const y = (j * CELL) / H
-      for (let i = 0; i < cols; i++) {
-        const x = (i * CELL) / W
-        let v = noise[j * cols + i]
-        for (const h of hills) {
-          const dx = (x - h[0]) * asp,
-            dy = y - h[1]
-          v += h[3] * Math.exp(-(dx * dx + dy * dy) / (2 * h[2] * h[2]))
-        }
-        {
-          const dx = (x - summit.x) * asp,
-            dy = y - summit.y
-          v += summit.h * Math.exp(-(dx * dx + dy * dy) / (2 * 0.18 * 0.18))
-        }
-        for (const p of peaks) {
-          const dx = (x - p[0]) * asp,
-            dy = y - p[1]
-          v += p[2] * Math.exp(-(dx * dx + dy * dy) / (2 * 0.09 * 0.09))
-        }
-        v += 0.025 * Math.sin(t * 0.0006 + x * 6 + y * 4)
-        F[j * cols + i] = v
-      }
-    }
-  }
-  function contour(level) {
-    for (let j = 0; j < rows - 1; j++) {
-      for (let i = 0; i < cols - 1; i++) {
-        const a = F[j * cols + i],
-          b = F[j * cols + i + 1],
-          c = F[(j + 1) * cols + i + 1],
-          d = F[(j + 1) * cols + i]
-        const idx =
-          (a > level ? 8 : 0) | (b > level ? 4 : 0) | (c > level ? 2 : 0) | (d > level ? 1 : 0)
-        if (idx === 0 || idx === 15) continue
-        const x = i * CELL,
-          y = j * CELL
-        const top = [x + (CELL * (level - a)) / (b - a), y],
-          right = [x + CELL, y + (CELL * (level - b)) / (c - b)],
-          bot = [x + (CELL * (level - d)) / (c - d), y + CELL],
-          left = [x, y + (CELL * (level - a)) / (d - a)]
-        const seg = (p, q) => {
-          ctx.moveTo(p[0], p[1])
-          ctx.lineTo(q[0], q[1])
-        }
-        switch (idx) {
-          case 1:
-          case 14:
-            seg(left, bot)
-            break
-          case 2:
-          case 13:
-            seg(bot, right)
-            break
-          case 3:
-          case 12:
-            seg(left, right)
-            break
-          case 4:
-          case 11:
-            seg(top, right)
-            break
-          case 5:
-            seg(left, top)
-            seg(bot, right)
-            break
-          case 6:
-          case 9:
-            seg(top, bot)
-            break
-          case 7:
-          case 8:
-            seg(left, top)
-            break
-          case 10:
-            seg(left, bot)
-            seg(top, right)
-            break
-        }
-      }
-    }
-  }
-  const STEP = 0.075 // height between contour lines. Smaller draws more lines.
-  function drawTopo(t) {
-    if (!W) return
-    field(t)
-    ctx.clearRect(0, 0, W, H)
-    const sx = summit.x * W,
-      sy = summit.y * H
-    const glow = ctx.createRadialGradient(sx, sy, 0, sx, sy, Math.max(W, H) * 0.35)
-    glow.addColorStop(0, 'rgba(242,178,51,.12)')
-    glow.addColorStop(1, 'rgba(242,178,51,0)')
-    ctx.fillStyle = glow
-    ctx.fillRect(0, 0, W, H)
-    let max = -1,
-      at = 0
-    for (let k = 0; k < F.length; k++)
-      if (F[k] > max) {
-        max = F[k]
-        at = k
-      }
-    // the label rides the real high point of the terrain, so it never parts from the peak
-    const ax = (at % cols) * CELL,
-      ay = Math.floor(at / cols) * CELL
-    for (let n = 1; n * STEP < max; n++) {
-      const lv = n * STEP,
-        index = n % 5 === 0,
-        top = lv > max - STEP * 1.6
-      ctx.beginPath()
-      contour(lv)
-      ctx.strokeStyle = top ? '#F2B233' : index ? 'rgba(242,178,51,.42)' : 'rgba(242,178,51,.17)'
-      ctx.lineWidth = top ? 1.6 : index ? 1.2 : 0.8
-      ctx.stroke()
-    }
-    // Apex mark (arrowhead) on the summit, with its label
-    ctx.fillStyle = '#F2B233'
-    ctx.beginPath()
-    ctx.moveTo(ax, ay - 10)
-    ctx.lineTo(ax + 7, ay + 8)
-    ctx.lineTo(ax, ay + 4)
-    ctx.lineTo(ax - 7, ay + 8)
-    ctx.closePath()
-    ctx.fill()
-    ctx.font = '500 11px "JetBrains Mono", ui-monospace, monospace'
-    ctx.fillStyle = '#F3EEE4'
-    ctx.fillText('APEX', ax + 13, ay + 4)
-  }
-  let lastTopo = 0
-  function topoLoop(t) {
-    summit.x += (summit.tx - summit.x) * 0.16
-    summit.y += (summit.ty - summit.y) * 0.16
-    summit.h += (summit.th - summit.h) * 0.06
-    for (const p of peaks) p[2] += (p[3] - p[2]) * 0.04
-    // redraw at most every 24ms, and only while the hero is on screen and the tab is visible
-    if (heroVisible && !document.hidden && t - lastTopo > 24) {
-      drawTopo(t)
-      lastTopo = t
-    }
-    requestAnimationFrame(topoLoop)
+  const onPlant = (count) => {
+    document.getElementById('legend').textContent = 'Peak planted · ' + count + ' of 5'
   }
   // Let the headline paint first (it is the page's largest element). The map starts once the
   // browser is idle.
-  const startTopo = () => {
-    new ResizeObserver(resize).observe(hero)
-    if (!reduce) requestAnimationFrame(topoLoop)
+  const startHero = async () => {
+    const flat = () => startFlatMap(hero, { still: reduce, onPlant })
+    if (reduce || !window.WebGL2RenderingContext) return flat()
+    try {
+      const { startTerrain } = await import('./3d/terrain.js')
+      if (!startTerrain(hero, { onPlant, onGiveUp: flat })) flat()
+    } catch (err) {
+      console.warn('3D hero unavailable, showing the flat map', err)
+      flat()
+    }
   }
   if (document.readyState === 'complete')
-    (window.requestIdleCallback || setTimeout)(startTopo, { timeout: 1200 })
+    (window.requestIdleCallback || setTimeout)(startHero, { timeout: 1200 })
   else
     addEventListener(
       'load',
-      () => (window.requestIdleCallback || setTimeout)(startTopo, { timeout: 1200 }),
+      () => (window.requestIdleCallback || setTimeout)(startHero, { timeout: 1200 }),
       { once: true },
     )
 
-    /* ================= HINA: a recording of the real site scrolling itself ================= */
+  /* ================= app cards: the phones turn in 3D ================= */
+  startPhones(document.querySelectorAll('.prod .phone'))
+
+  /* ================= HINA: a recording of the real site scrolling itself ================= */
   ;(function hina() {
     const v = document.getElementById('hinaVideo')
     if (reduce) return // reduced motion keeps the still poster

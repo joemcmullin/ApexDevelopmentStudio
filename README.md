@@ -27,7 +27,7 @@ flowchart LR
 | Section | What it does |
 |---|---|
 | Header | Menu links on the right (desktop); menu button and ripple menu (phones). No call-to-action button in the header. |
-| Hero | "Built to hold up in the field." over a live amber contour map; the summit and APEX label follow the cursor, and a tap plants a peak |
+| Hero | "Built to hold up in the field." over an amber contour map that tilts into a 3D mountain with the Apex mark on its summit; the summit follows the cursor, and a tap plants a peak. A flat contour map stands in where 3D isn't available |
 | Ticker | Scrolling strip of advisory topics |
 | Executive advisory | Three columns: Security & ATO, Technology strategy, Operations transformation |
 | Numbers | 22 / 18 / 3 / 6, slot-reel digits that spin in and land as the band reaches mid-screen |
@@ -57,6 +57,7 @@ Privacy (`/privacy/`) and Terms (`/terms/`) keep their attorney-reviewed text, r
 | Layer | Technology |
 |---|---|
 | Home page | Plain HTML (`index.html`) + `src/home.css` + `src/home.js` (vanilla JS, canvas animations), built by Vite |
+| 3D | `src/3d/` (hand-written WebGL 2, no library): `terrain.js` for the home hero, `phone.js` for the 3D phones, `gl.js` shared helpers. `src/phones.js` starts the phones and `src/flat-map.js` is the hero's flat stand-in |
 | Legal pages | Static HTML rendered at build time: wording in `src/legal/privacy.js` and `src/legal/terms.js` (attorney-reviewed), markup in `src/legal/render.js`, inserted by the `apex-legal` plugin in `vite.config.js`; styles `src/legal.css`. No JavaScript. |
 | Media | `public/media/` (app screenshots and icons, agency medallions, HINA scroll video, Milky Way panorama) |
 | Forms | **Web3Forms** (`POST https://api.web3forms.com/submit`), same access key as before. Honeypot field, length limits, one send per form per minute (in memory only) |
