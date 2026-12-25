@@ -27,12 +27,12 @@ flowchart LR
 | Section | What it does |
 |---|---|
 | Header | Menu links on the right (desktop); menu button and ripple menu (phones). No call-to-action button in the header. |
-| Hero | "Built to hold up in the field." over a live amber contour map; the summit and APEX label follow the cursor, and a tap plants a peak |
+| Hero | "Built to hold up in the field." over an amber contour map that tilts into a 3D mountain with the Apex mark on its summit; the summit follows the cursor, and a tap plants a peak. A flat contour map stands in where 3D isn't available |
 | Ticker | Scrolling strip of advisory topics |
 | Executive advisory | Three columns: Security & ATO, Technology strategy, Operations transformation |
 | Numbers | 22 / 18 / 3 / 6, slot-reel digits that spin in and land as the band reaches mid-screen |
-| Work | **HINA** tile (a real-time recording of hinapacific.org scrolling, which pauses on hover), federal and military customers served (agency medallions), and a "Need it built, too?" card linking to Build |
-| Founder | "Built on service. Led from the field." A Biography panel that closes itself once scrolled away, with the joemcmullin.com photography tile |
+| Work | **HINA** card with an interactive 3D globe of the whole Earth: an arc from Middleburg, Virginia to Hawaiʻi, then arcs on to Asia and the Pacific, and nine places to fly to, each with a short note, federal and military customers served (agency medallions), and a "Need it built, too?" card linking to Build |
+| Founder | "Built on service. Led from the field." A short introduction that links to the full biography on `/about/` |
 | Contact | Compact amber band with the contact form |
 
 ## Other pages
@@ -57,8 +57,10 @@ Privacy (`/privacy/`) and Terms (`/terms/`) keep their attorney-reviewed text, r
 | Layer | Technology |
 |---|---|
 | Home page | Plain HTML (`index.html`) + `src/home.css` + `src/home.js` (vanilla JS, canvas animations), built by Vite |
+| 3D | `src/3d/` (hand-written WebGL 2, no library): `terrain.js` for the home hero, `phone.js` for the 3D phones, `globe.js` for the HINA map, `gl.js` shared helpers. `src/phones.js` starts the phones, `src/hina-map.js` runs the HINA map and `src/flat-map.js` is the hero's flat stand-in |
 | Legal pages | Static HTML rendered at build time: wording in `src/legal/privacy.js` and `src/legal/terms.js` (attorney-reviewed), markup in `src/legal/render.js`, inserted by the `apex-legal` plugin in `vite.config.js`; styles `src/legal.css`. No JavaScript. |
-| Media | `public/media/` (app screenshots and icons, agency medallions, HINA scroll video, Milky Way panorama) |
+| Media | `public/media/` (app screenshots and icons, agency medallions, map data for the HINA globe, Milky Way panorama) |
+| Map data | `public/media/globe/`: elevation from [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/) (SRTM, GMTED2010, ETOPO1), country shapes from [Natural Earth](https://www.naturalearthdata.com/), Virginia's outline from the U.S. Census Bureau. HINA's places come from hinapacific.org |
 | Forms | **Web3Forms** (`POST https://api.web3forms.com/submit`), same access key as before. Honeypot field, length limits, one send per form per minute (in memory only) |
 | Fonts | Plus Jakarta Sans and JetBrains Mono, self-hosted in `public/fonts/` (`src/fonts.css`). No request goes to Google. |
 | Social card | `public/og-image.png`, generated from `og-card.html` |

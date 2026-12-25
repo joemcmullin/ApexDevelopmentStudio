@@ -48,6 +48,7 @@
  *   - About page portrait ...... .about-portrait
  *   - Website gallery .......... .site-grid (web development page)
  *   - Apex app cards ........... .svc-grid.apps, .svc.with-shot (Build page)
+ *   - Case-study phone ......... .with-phone, .phone-stage and .phone-screens
  *   - Case-study hero chip ..... .hero-chip (Journey Tracker)
  *   - Case-study store buttons . .store-row (Journey Tracker)
  */
@@ -104,6 +105,75 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+}
+
+/* case-study header with a phone beside the words (Journey Tracker). Below
+   961px the phone moves under the words. */
+.page-hero .with-phone {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  gap: 40px clamp(40px, 6vw, 88px);
+  align-items: center;
+}
+.with-phone h1 {
+  font-size: clamp(38px, 5vw, 60px);
+}
+.phone-stage {
+  display: grid;
+  justify-items: center;
+  gap: 34px;
+}
+.phone-stage .phone {
+  width: 236px;
+  border-radius: 38px;
+  padding: 7px;
+}
+.phone-stage .phone img {
+  border-radius: 31px;
+}
+.phone-screens {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.phone-screens button {
+  min-height: 36px;
+  padding: 6px 11px;
+  border: 1px solid #4a4337;
+  border-radius: 999px;
+  background: rgba(12, 11, 9, 0.72);
+  color: var(--ink-2);
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.phone-screens button:hover {
+  color: var(--ink);
+  border-color: var(--ink-2);
+}
+.phone-screens button[aria-pressed='true'] {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+.phone-hint {
+  position: relative; /* above the phone's shadow */
+  margin: -10px 0 -12px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  visibility: hidden; /* shown once the phone can be turned */
+}
+.is-3d .phone-hint {
+  visibility: visible;
+}
+@media (max-width: 960px) {
+  .page-hero .with-phone {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .block {

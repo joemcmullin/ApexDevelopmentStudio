@@ -22,9 +22,8 @@
          WHAT IS ON IT, top to bottom
            header (partials/nav.html), hero with the live contour map,
            scrolling word strip, Executive advisory (#advisory), the numbers
-           band, Work (#work: the HINA tile, federal and military customers
-           and the "Need it built" card), Founder with the Biography panel
-           (#founder), the contact form (#contact), footer
+           band, Work (#work: the HINA map, federal and military customers
+           and the "Need it built" card), Founder (#founder), the contact form (#contact), footer
            (partials/footer.html).
          HOW TO EDIT
            - Words on the page ...... the <body> below.
@@ -317,7 +316,6 @@
         <p class="lede">Apex advises leaders on technology, cybersecurity and operations, then leads the transformations that follow. Every engagement is held to a standard earned over 22 years in the military and two decades in federal IT.</p>
         <div class="ctas">
           <a class="btn btn-amber" href="#advisory">How Apex helps ↗</a>
-          <a class="btn btn-ghost" href="#founder">Meet the founder</a>
         </div>
         <div class="platforms">
           <span class="chip">ATO &amp; RMF</span><span class="chip">AWS GovCloud</span><span class="chip">GCC High · IL4/IL5</span><span class="chip">Operations</span>
@@ -384,25 +382,48 @@
       </div>
 
       <div class="work">
-        <article class="project">
+        <article class="project hina-map" id="hinaMap">
+          <div class="map-stage"><img src="/media/hina-map.webp" width="1650" height="1080" alt="Relief globe with arcs of light from Middleburg, Virginia to Hawaiʻi, and from Hawaiʻi to the places across Asia and the Pacific where HINA works or plans to" loading="lazy" decoding="async"></div>
+          <div class="map-tags" aria-hidden="true"></div>
           <div class="copy">
             <div class="meta">
               <img class="icon-tile" src="/media/hina-icon.webp" srcset="/media/hina-icon.webp 2x, /media/hina-icon@3x.webp 3x" alt="HINA knight logo" width="56" height="56">
               <div>
-                <span class="status client"><i></i>Advisory · Operations &amp; Technology</span>
-                <div class="kind">ALPHA · Operations · Technology · Web</div>
+                <span class="status client"><i></i>Nonprofit · Asia and the Pacific</span>
+                <div class="kind">One community at a time</div>
               </div>
             </div>
             <h3>HINA</h3>
             <div class="kind" style="margin-top:-10px">Humanitarian Initiative for Native Advancement</div>
-            <p>HINA strengthens communities across the Pacific and Asia through trusted partnerships and local capacity. Joe leads ALPHA, HINA's knowledge arm, and runs its operations and technology. Apex also built its launch site end to end, from research and brand to hosting.</p>
-            <ul><li class="chip">Operations leadership</li><li class="chip">Technology strategy</li><li class="chip">ALPHA</li><li class="chip">Web</li></ul>
+            <p>HINA strengthens communities across the Pacific and Asia through trusted partnerships, cultural understanding and lasting local capacity. Its work covers clean water, food security, education, construction and medical assistance.</p>
             <a class="link" href="https://hinapacific.org" target="_blank" rel="noopener">hinapacific.org ↗</a>
           </div>
-          <div class="visual site-visual" id="hinaVisual">
-            <video id="hinaVideo" muted loop playsinline preload="none" poster="/media/hina-poster.webp" aria-label="The HINA website scrolling from top to bottom with its animations playing">
-              <source src="/media/hina-scroll.mp4" type="video/mp4">
-            </video>
+          <div class="map-panel">
+            <div class="map-places" role="group" aria-label="Choose a place on the map">
+              <button type="button" data-place="0" data-view="200,14,2.9" data-still-view="201,34,4" aria-pressed="true" aria-controls="place-overview">Overview</button>
+              <button type="button" data-place="9" data-view="281.4,37.9,0.3" data-pins="Middleburg,282.27,38.97" data-first aria-pressed="false" aria-controls="place-virginia">Virginia</button>
+              <button type="button" data-place="8" data-view="202.6,20.5,0.23" data-pins="Maunaloa,202.79,21.13" data-hub aria-pressed="false" aria-controls="place-hawaii">Hawaiʻi</button>
+              <button type="button" data-place="1" data-view="103.4,18.6,0.36" data-pins="Luang Prabang,102.14,19.89;Vientiane,102.63,17.97" aria-pressed="false" aria-controls="place-laos">Laos</button>
+              <button type="button" data-place="2" data-view="101.6,12.9,0.56" data-pins="Bangkok,100.5,13.75;Khon Kaen,102.83,16.43;Phuket,98.39,7.88" aria-pressed="false" aria-controls="place-thailand">Thailand</button>
+              <button type="button" data-place="3" data-view="122.6,11.8,0.62" data-pins="Manila,120.98,14.6" aria-pressed="false" aria-controls="place-philippines">Philippines</button>
+              <button type="button" data-place="4" data-view="145.9,-6.8,0.42" data-pins="Port Moresby,147.18,-9.44" aria-pressed="false" aria-controls="place-papua-new-guinea">Papua New Guinea</button>
+              <button type="button" data-place="5" data-view="169.2,8.4,0.42" data-pins="Majuro,171.38,7.09" aria-pressed="false" aria-controls="place-marshall-islands">Marshall Islands</button>
+              <button type="button" data-place="6" data-view="178.9,-17.6,0.19" data-pins="Suva,178.44,-18.14" aria-pressed="false" aria-controls="place-fiji">Fiji</button>
+              <button type="button" data-place="7" data-view="187.9,-13.75,0.12" data-pins="Apia,188.23,-13.83" aria-pressed="false" aria-controls="place-samoa">Samoa</button>
+            </div>
+            <div class="map-info" aria-live="polite">
+              <p id="place-overview"><b>One community at a time</b>HINA links its headquarters in Middleburg, Virginia to its operations center on Molokaʻi, Hawaiʻi, and from there to seven places across Asia and the Pacific. The first humanitarian missions begin in 2027.</p>
+              <p id="place-virginia" hidden><b>Headquarters</b>HINA’s headquarters is in Middleburg, about 40 miles west of Washington, D.C. The 2027 Strategic Partnership Gala is also in Middleburg, at Fox Hill Farm.</p>
+              <p id="place-laos" hidden><b>Field visit · December 2026</b>Dr. Annie Lansing brought 100 school bags, sports gear and 20 kindergarten tables to a remote school outside Luang Prabang. Vientiane is a future mission location.</p>
+              <p id="place-thailand" hidden><b>Research trip · December 2026</b>Stops planned to meet local contacts in Bangkok and Phuket, and to learn in Khon Kaen what future medical work would take. Bangkok is a future mission location.</p>
+              <p id="place-philippines" hidden><b>Future mission location</b>HINA’s model comes from here. Professor Albert Santoli’s peace zones in the southern Philippines inspired its founder.</p>
+              <p id="place-papua-new-guinea" hidden><b>Future mission location</b>Fewer than half of people in rural Papua New Guinea have even basic drinking water (WHO/UNICEF, 2024).</p>
+              <p id="place-marshall-islands" hidden><b>Future mission location</b>Low coral islands in the central Pacific, midway between Hawaiʻi and Papua New Guinea.</p>
+              <p id="place-fiji" hidden><b>Future mission location</b>About nine named cyclones form in the Southwest Pacific each season. One direct hit can damage homes, crops and water supplies across a whole island nation.</p>
+              <p id="place-samoa" hidden><b>Future mission location</b>One of the island nations where HINA plans to work as partnerships mature.</p>
+              <p id="place-hawaii" hidden><b>Operations center</b>Maunaloa, on Molokaʻi, is HINA’s operations center. Community work here in 2026 included a children’s summer camp and support for local veterans.</p>
+            </div>
+            <small>Locations from hinapacific.org. Heights exaggerated.</small>
           </div>
         </article>
       </div>
@@ -493,63 +514,6 @@
           <a class="cap-link" href="/about/" style="margin-top:16px;display:inline-block;color:var(--amber)">Full biography →</a>
         </div>
       </div>
-
-      <details class="brief" id="brief">
-        <summary>
-          <span class="t"><b>Biography</b><span>Joe McMullin · Founder &amp; Principal</span></span>
-          <span class="toggle"><span class="more">Read more</span><span class="less">Close</span><i aria-hidden="true">+</i></span>
-        </summary>
-        <div class="brief-body">
-          <p class="lead">Joe McMullin is the Founder and Principal of Apex Development Studio LLC and a senior leader who runs cloud engineering and cybersecurity teams in secure government environments. He advises organizational leaders on technology, cybersecurity and operations, and leads transformation teams through large-scale infrastructure projects that modernize critical capabilities. His career spans 22 years of Army operations worldwide and two decades of federal and enterprise technology.</p>
-
-          <div class="cols">
-            <div>
-              <h3>Military operations</h3>
-              <p><b>22 years in the U.S. Army.</b> As a senior leader, he planned, coordinated and supervised security-critical operations at senior headquarters and joint commands.</p>
-              <p>He led worldwide missions across Central and South America, Asia and Europe, ran regional operations and trained others to run them. He brought new technologies into service, reworked operating protocols, and was selected for special planning projects. He was awarded the Bronze Star Medal and five Meritorious Service Medals.</p>
-            </div>
-            <div>
-              <h3>Federal &amp; enterprise technology</h3>
-              <p><b>Two decades in federal and healthcare IT.</b> His work has spanned bare-metal servers, virtualization and hybrid cloud. With a large federal systems integrator he delivered systems and infrastructure for federal and military agencies. With a large federal contractor he managed global healthcare software systems, infrastructure and support, cut response times on a global customer issue by 10%, and led engineers who earned government recognition for a record-breaking data-center recovery. He organized a global team on a $14M program that won Government CTO approval for a cloud architecture and migration plan, cutting infrastructure needs by 50%.</p>
-              <p>With a mid-sized federal contractor he led cybersecurity and hybrid-cloud infrastructure for two major federal agencies, including the U.S. Treasury's Financial Crimes Enforcement Network, across 24/7 cloud and geographically separated data centers. With a global consulting firm he led a large management team on a $285M enterprise IT contract for the Defense Counterintelligence and Security Agency. He has headed a $40M program moving secure workloads to Microsoft 365 GCC High and AWS GovCloud, and $25M+ in data-center and enterprise modernization. Today he leads the cloud engineering and cybersecurity teams behind ATOs on AWS GovCloud, Microsoft 365 GCC High, IL4 and IL5, including annual reviews, STIG hardening and continuous monitoring.</p>
-            </div>
-            <div>
-              <h3>Advisor · Apex Development Studio</h3>
-              <p><b>Founder of Apex Development Studio.</b> Joe brings global military operations and two decades of federal technology leadership to the leaders he advises. He has directed strategy and operations for programs worth more than $100M, and helps organizations modernize at scale, protect what they run, and keep operations steady through change.</p>
-              <p>He pairs that field experience with business strategy training from Cornell University, and leads transformation teams through large-scale infrastructure projects and capability upgrades. At HINA he leads ALPHA, the knowledge arm, and runs operations and technology.</p>
-            </div>
-          </div>
-
-          <p class="bio-note">Agencies are named only to show experience gained through prior employers and contracts. Names belong to their owners. No endorsement by any agency or company is stated or implied.</p>
-
-          <div class="cred">
-            <dl>
-              <dt>Education</dt><dd>Bachelor's degree, Information Security and Forensics, Fountainhead College of Technology (FCT), Tennessee<br>Cornell University, Business Strategy</dd>
-              <dt>Sectors</dt><dd>Federal and defense · Healthcare · Finance and markets</dd>
-            </dl>
-            <dl>
-              <dt>Security</dt><dd>CNSS national information-assurance standards 4011–4016: INFOSEC Professional, Senior Systems Manager, System Administrator, ISSO, System Certifier, Risk Analyst</dd>
-            </dl>
-          </div>
-
-          <div class="comp" aria-label="Core competencies">
-            <span class="chip">Strategic planning &amp; design</span><span class="chip">Operations transformation</span><span class="chip">Cloud innovation &amp; modernization</span><span class="chip">Cybersecurity &amp; RMF</span><span class="chip">Enterprise systems</span><span class="chip">Datacenter operations</span><span class="chip">Global business</span><span class="chip">Program &amp; project management</span><span class="chip">Team building &amp; leadership</span><span class="chip">Training &amp; mentoring</span><span class="chip">Performance development</span><span class="chip">AI &amp; data science</span><span class="chip">Complex problem-solving</span>
-          </div>
-
-          <a class="personal" href="https://joemcmullin.com" target="_blank" rel="noopener">
-            <div class="pano" aria-hidden="true">
-              <img src="/media/milkyway-pano.webp" alt="" width="2400" height="972" loading="lazy" decoding="async">
-              <canvas id="twinkle"></canvas>
-            </div>
-            <div class="personal-cap">
-              <span class="tag">Personal project · Photography</span>
-              <b>Years of light, kept in one place.</b>
-              <span class="meta-line">Milky Way over Harmony Borax Works, Death Valley · stacked panorama · April 2023</span>
-              <span class="go">joemcmullin.com ↗</span>
-            </div>
-          </a>
-        </div>
-      </details>
     </div>
   </section>
 

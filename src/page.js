@@ -32,28 +32,27 @@
  *   use no JavaScript.
  *
  * DEPENDS ON
- *   home.css, page.css, forms.js, nav.js and analytics.js.
+ *   home.css, page.css, forms.js, nav.js, phones.js and analytics.js.
  *
  * HOW TO EDIT
  *   - Inner page styles ...... page.css
  *   - Shared styles .......... home.css
  *   - Forms .................. forms.js
- *
- * NOTE
- *   about/index.html has a <canvas id="twinkle"> over its panorama, but
- *   nothing draws on it here, so the About panorama drifts without the
- *   twinkling stars. Only the home page (home.js) draws them.
  */
 
 import './home.css'
 import './page.css'
 import { initForms } from './forms.js'
 import { initNav } from './nav.js'
+import { startPhoneStage } from './phones.js'
 import { startAnalytics } from './analytics.js'
 
 initForms()
 initNav()
 startAnalytics()
+
+// Journey Tracker case study: the 3D phone and its screen buttons.
+startPhoneStage(document.querySelector('.phone-stage'))
 
 // About page: the drifting Milky Way panorama needs the frame width for its pan.
 const pano = document.querySelector('.pano')
