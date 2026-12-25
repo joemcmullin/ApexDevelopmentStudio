@@ -24,7 +24,7 @@
  * WHAT THIS FILE IS
  *   The whole Earth, built from satellite elevation data. The countries HINA
  *   works in, or plans to, stand out in amber. Light runs along an arc from
- *   HINA's office in Middleburg, Virginia to its operations center on Molokaʻi,
+ *   HINA's headquarters in Middleburg, Virginia to its operations center on Molokaʻi,
  *   and from there along arcs to every other place.
  *     - On the overview the globe opens over Virginia, then turns west by
  *       itself, slowly over the Pacific and faster over the far side. Dragging
@@ -141,7 +141,7 @@ void main(){
   sea += vec3(.9,.8,.6)*pow(max(dot(reflect(-uLight,up),v),0.),26.)*.10;
 
   int who = owner(vGeo);
-  float ours = who==10 ? .42 : who>0 ? 1. : 0., // the United States glows softly, as the home of the first office
+  float ours = who==10 ? .42 : who>0 ? 1. : 0., // the United States glows softly, as the home of the headquarters
      picked = who>0 && who==uPick ? uGlow : 0.;
   vec3 plain = mix(vec3(.185,.178,.150),vec3(.44,.415,.355),tall)*(.4+1.2*sun);
   vec3 gold = mix(vec3(.42,.275,.07),vec3(1.,.80,.42),smoothstep(.05,.85,tall))*(.28+1.05*sun*sun);

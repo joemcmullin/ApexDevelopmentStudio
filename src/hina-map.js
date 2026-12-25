@@ -43,7 +43,7 @@
  *   - data-still-view .. the same, for visitors who asked for less motion. The
  *                    overview uses it, since their globe doesn't turn by itself.
  *   - data-hub ..... the operations center, where the arcs meet
- *   - data-first ... the office whose arc runs into the hub
+ *   - data-first ... the headquarters, whose arc runs into the hub
  *   - data-pins .... towns, as "Name,longitude,latitude" split by ";"
  *   - its text ..... the paragraph whose id is in aria-controls
  */
