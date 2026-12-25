@@ -2015,6 +2015,20 @@ form.msg {
   color: var(--muted);
   margin: 0 0 4px;
 }
+/* app names and store status in the "Our apps" column */
+.site-footer h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.site-footer .store-badges + h3 {
+  margin-top: 12px;
+}
+.site-footer .pending {
+  margin: 0;
+  color: var(--ink-2);
+}
 .site-footer nav a {
   color: var(--ink-2);
   text-decoration: none;

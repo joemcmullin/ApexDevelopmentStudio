@@ -18,6 +18,7 @@
 
 ## Work
 - [Journey Tracker](https://journeytracker.app): GLP-1 therapy and weight-loss companion for iPhone, iPad and Mac; live on the App Store. Health data stays on the user's devices and their own iCloud.
+- [Credential Case](https://credentialcase.app): private license vault for nurses, for iPhone and iPad; live on the App Store, with Android pending on Google Play. Records stay on the nurse's own phone.
 - [Gleaming Beacon](https://gleamingbeacon.com): personal life-alignment app for iOS and Android, coming soon. All charts are computed on the device.
 - [HINA — Humanitarian Initiative for Native Advancement](https://hinapacific.org): client website, built end to end.
 
