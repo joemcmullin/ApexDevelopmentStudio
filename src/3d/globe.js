@@ -127,7 +127,9 @@ void main(){
   float h = raw(vGeo), detail = max(inAsia(vGeo),inClose(vGeo)), step1 = inClose(vGeo)>.5 ? .022 : inAsia(vGeo)>.5 ? .035 : .14;
   float land = smoothstep(-1.,1.,(h-${COAST})/max(fwidth(h),.004));
   // slope of the ground, from the elevation picture itself, so it stays sharp up close
-  vec2 s = vec2(raw(vGeo+vec2(step1,0))-raw(vGeo-vec2(step1,0)),raw(vGeo+vec2(0,step1))-raw(vGeo-vec2(0,step1)))/step1;
+  vec2 s = vec2(raw(vGeo+vec2(step1,0))-raw(vGeo-vec2(step1,0)),raw(vGeo+vec2(0,step1))-raw(vGeo-vec2(0,step1)));
+  // the picture holds 256 heights, so flat plains come in tiny steps. Leave those out.
+  s = sign(s)*max(abs(s)-1.6/255.,0.)/step1;
   s = clamp(s,-1.6,1.6);
   vec3 n = normalize(up-(east*s.x+north*s.y)*mix(1.1,1.5,land));
   float sun = max(dot(n,uLight),0.), day = .55+.45*max(dot(up,uLight),0.);
@@ -144,7 +146,7 @@ void main(){
   vec3 plain = mix(vec3(.185,.178,.150),vec3(.44,.415,.355),tall)*(.4+1.2*sun);
   vec3 gold = mix(vec3(.42,.275,.07),vec3(1.,.80,.42),smoothstep(.05,.85,tall))*(.28+1.05*sun*sun);
   gold *= mix(1.,1.45,picked);
-  gold += AMBER*line(tall*14.,.55)*(.07+.20*picked);
+  gold += AMBER*line(tall*14.,.55)*smoothstep(.24,.4,tall)*(.07+.20*picked);
   vec3 ground = mix(plain,gold,ours);
   float shore = 1.-smoothstep(0.,1.6,abs(h-${COAST})/max(fwidth(h),.002));
   vec3 c = mix(sea,ground,land);
