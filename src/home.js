@@ -73,7 +73,8 @@ import { startAnalytics } from './analytics.js'
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
 
   /* ================= hero: the 3D mountain, or the flat contour map ================= */
-  const hero = document.getElementById('hero')
+  const hero = document.getElementById('hero'),
+    under = document.getElementById('topo')
   const onPlant = (count) => {
     document.getElementById('legend').textContent = 'Peak planted · ' + count + ' of 5'
   }
@@ -84,7 +85,7 @@ import { startAnalytics } from './analytics.js'
     if (reduce || !window.WebGL2RenderingContext) return flat()
     try {
       const { startTerrain } = await import('./3d/terrain.js')
-      if (!startTerrain(hero, { onPlant, onGiveUp: flat })) flat()
+      if (!startTerrain(hero, { under, onPlant, onGiveUp: flat })) flat()
     } catch (err) {
       console.warn('3D hero unavailable, showing the flat map', err)
       flat()
