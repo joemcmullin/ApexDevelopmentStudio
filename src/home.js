@@ -30,7 +30,7 @@
  *                             and a click or tap plants up to 5 extra peaks.
  *        App cards .......... the phones in the Apex products cards turn in
  *                             3D as the page scrolls (phones.js).
- *     2. HINA map ........... a 3D globe of East Asia and the Pacific
+ *     2. HINA map ........... a 3D globe of the places HINA works in
  *                             (3d/globe.js) with a button for each place
  *                             (hina-map.js).
  *     3. Numbers band ....... the 22 / 18 / 3 / 6 figures spin in like slot

@@ -22,9 +22,13 @@
  * ============================================================================
  *
  * WHAT THIS FILE IS
- *   A slice of a real globe, from India to the Americas, built from satellite
- *   elevation data. The countries HINA works in, or plans to, stand out in
- *   amber. Light runs along arcs from HINA's operations center on Molokaʻi.
+ *   The whole Earth, built from satellite elevation data. The countries HINA
+ *   works in, or plans to, stand out in amber. Light runs along an arc from
+ *   HINA's office in Middleburg, Virginia to its operations center on Molokaʻi,
+ *   and from there along arcs to every other place.
+ *     - On the overview the globe opens over Virginia, then turns west by
+ *       itself, slowly over the Pacific and faster over the far side. Dragging
+ *       stops it. Pressing Overview starts it again.
  *     - Choosing a place flies the camera there. Dragging turns the globe.
  *     - Mountains and sea floor are true shapes with the height exaggerated,
  *       because at true scale they would be too flat to see.
@@ -35,16 +39,18 @@
  *
  * DEPENDS ON
  *   gl.js, and the data files in public/media/globe/:
- *     asia-height.webp, pacific-height.webp .. elevation. Brighter is higher.
+ *     asia-height.webp, world-height.webp .. elevation. Brighter is higher.
  *                        The coast sits at COAST. "asia" is the sharper one.
- *     asia-places.webp, pacific-places.webp .. which HINA country each spot
- *                        belongs to (28 times its number, 1 to 8).
- *     place-4.webp to place-8.webp .. close-ups of the island countries, loaded
+ *     asia-places.webp, world-places.webp .. which HINA country each spot
+ *                        belongs to (25 times its number, 1 to 9. 10 is the rest
+ *                        of the United States).
+ *     place-4.webp to place-9.webp .. close-ups of the islands and Virginia, loaded
  *                        when one is chosen. Top half: elevation. Bottom half:
- *                        white where the land belongs to that country. The area
+ *                        white where the land belongs to that place. The area
  *                        each one covers is in CLOSE_UPS.
  *     borders.json ..... land borders of Laos, Thailand and Papua New Guinea.
- *   Sources: Terrain Tiles on AWS (SRTM, GMTED2010, ETOPO1) and Natural Earth.
+ *   Sources: Terrain Tiles on AWS (SRTM, GMTED2010, ETOPO1), Natural Earth,
+ *   and the U.S. Census Bureau for Virginia's outline.
  *
  * HOW TO EDIT
  *   - Places and camera views .. the buttons in index.html, not this file.
@@ -77,20 +83,20 @@ const CLOSE_UPS = {
   6: [176, -20.5, 182, -15.5],
   7: [185.5, -15.8, 191, -12],
   8: [199, 18.2, 205.8, 23],
+  9: [271, 33, 290, 43],
 }
 
 const GEO = `
-uniform sampler2D uAsia, uPacific, uAsiaId, uPacificId, uClose;
+uniform sampler2D uAsia, uWorld, uAsiaId, uWorldId, uClose;
 uniform float uRelief, uNear; uniform vec4 uBox; // the close-up: how far faded in, and its area
-const vec4 A = vec4(92.,3.,128.,25.), P = vec4(60.,-50.,250.,60.); // west, south, east, north
+const vec4 A = vec4(92.,3.,128.,25.), P = vec4(0.,-85.,360.,85.); // west, south, east, north
 vec2 spot(vec2 g, vec4 b){ vec2 t = (g-b.xy)/(b.zw-b.xy); return vec2(t.x,1.-t.y); }
 float inAsia(vec2 g){ vec2 d = min(g-A.xy,A.zw-g); return smoothstep(.15,1.2,min(d.x,d.y)); }
-float inPacific(vec2 g){ vec2 d = min(g-P.xy,P.zw-g); return smoothstep(0.,9.,min(d.x,d.y)); }
 float inClose(vec2 g){ vec2 d = min(g-uBox.xy,uBox.zw-g); return uNear*smoothstep(0.,.14*(uBox.w-uBox.y),min(d.x,d.y)); }
 float closeUp(vec2 g, float lower){ vec2 t = clamp(spot(g,uBox),.002,.998); return texture(uClose,vec2(t.x,(t.y+lower)*.5)).r; }
 float raw(vec2 g){
-  float far = texture(uPacific,spot(g,P)).r, w = inAsia(g);
-  float v = mix(.2,w>0. ? mix(far,texture(uAsia,spot(g,A)).r,w) : far,inPacific(g)), c = inClose(g);
+  float far = texture(uWorld,spot(g,P)).r, w = inAsia(g);
+  float v = w>0. ? mix(far,texture(uAsia,spot(g,A)).r,w) : far, c = inClose(g);
   return c>0. ? mix(v,closeUp(g,0.),c) : v;
 }
 float rise(float v){ float h = clamp((v-.588)/.412,0.,1.); return h*h*uRelief; }
@@ -110,9 +116,9 @@ ${GEO}
 const vec3 AMBER = vec3(.949,.698,.2);
 float line(float v, float width){ float w = max(fwidth(v),1e-5), d = abs(fract(v-.5)-.5)/w; return (1.-smoothstep(width-.5,width+.5,d))*(1.-smoothstep(.25,.6,w)); }
 int owner(vec2 g){
-  if(inClose(g)>.5) return closeUp(g,1.)>.4 ? uCloseIs : 0;
-  float a = inAsia(g)>.5 ? texture(uAsiaId,spot(g,A)).r : texture(uPacificId,spot(g,P)).r;
-  return int(a*255./28.+.5);
+  if(inClose(g)>.5) return closeUp(g,1.)>.4 ? uCloseIs : uCloseIs==9 ? int(texture(uWorldId,spot(g,P)).r*10.2+.5) : 0;
+  float a = inAsia(g)>.5 ? texture(uAsiaId,spot(g,A)).r : texture(uWorldId,spot(g,P)).r;
+  return int(a*10.2+.5);
 }
 void main(){
   // the finer sheets of ground cover these areas, so the coarse one leaves them out
@@ -123,18 +129,19 @@ void main(){
   // slope of the ground, from the elevation picture itself, so it stays sharp up close
   vec2 s = vec2(raw(vGeo+vec2(step1,0))-raw(vGeo-vec2(step1,0)),raw(vGeo+vec2(0,step1))-raw(vGeo-vec2(0,step1)))/step1;
   s = clamp(s,-1.6,1.6);
-  vec3 n = normalize(up-(east*s.x+north*s.y)*mix(.5,1.5,land));
+  vec3 n = normalize(up-(east*s.x+north*s.y)*mix(1.1,1.5,land));
   float sun = max(dot(n,uLight),0.), day = .55+.45*max(dot(up,uLight),0.);
   float deep = clamp((.431-h)/.431,0.,1.), tall = clamp((h-.588)/.412,0.,1.);
   float rim = pow(1.-max(dot(up,v),0.),3.);
 
-  vec3 sea = mix(vec3(.085,.145,.225),vec3(.026,.044,.076),smoothstep(0.,.75,deep))*(.6+.8*sun);
+  vec3 sea = mix(vec3(.10,.175,.27),vec3(.034,.062,.108),smoothstep(0.,.8,deep))*(.6+.8*sun);
   sea += vec3(.10,.16,.25)*line(deep*9.,.6)*.22*max(detail,smoothstep(.5,1.4,uHigh));
   sea += vec3(.9,.8,.6)*pow(max(dot(reflect(-uLight,up),v),0.),26.)*.10;
 
   int who = owner(vGeo);
-  float ours = who>0 ? 1. : 0., picked = who>0 && who==uPick ? uGlow : 0.;
-  vec3 plain = mix(vec3(.135,.122,.10),vec3(.33,.30,.245),tall)*(.4+1.2*sun);
+  float ours = who==10 ? .42 : who>0 ? 1. : 0., // the United States glows softly, as the home of the first office
+     picked = who>0 && who==uPick ? uGlow : 0.;
+  vec3 plain = mix(vec3(.185,.178,.150),vec3(.44,.415,.355),tall)*(.4+1.2*sun);
   vec3 gold = mix(vec3(.42,.275,.07),vec3(1.,.80,.42),smoothstep(.05,.85,tall))*(.28+1.05*sun*sun);
   gold *= mix(1.,1.45,picked);
   gold += AMBER*line(tall*14.,.55)*(.07+.20*picked);
@@ -265,7 +272,8 @@ const picture = async (name) => {
 /**
  * Starts the globe inside `stage`.
  *   places ... [{ number, view: [lon, lat, height], pins: [{ lon, lat, el }] }]
- *   hub ...... [lon, lat] the arcs start from
+ *              first: true marks the place whose arc runs into the hub
+ *   hub ...... [lon, lat] the other arcs start from
  *   still .... no motion: draw only when something changes, and jump, not fly
  *   onGiveUp . runs if 3D stops working, after everything is cleaned up
  * Resolves to null when 3D isn't available, or to { go(place) }.
@@ -278,9 +286,9 @@ export async function mountGlobe(stage, { places, hub, still, onGiveUp }) {
   const [borders, ...pictures] = await Promise.all([
     fetch(DATA + 'borders.json').then((r) => r.json()),
     picture('asia-height.webp'),
-    picture('pacific-height.webp'),
+    picture('world-height.webp'),
     picture('asia-places.webp'),
-    picture('pacific-places.webp'),
+    picture('world-places.webp'),
   ])
 
   const surface = program(gl, SURFACE_VERTEX, SURFACE_FRAGMENT),
@@ -288,7 +296,7 @@ export async function mountGlobe(stage, { places, hub, still, onGiveUp }) {
     halo = program(gl, HALO_VERTEX, HALO_FRAGMENT)
   gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE)
   /** Hands an image to the graphics chip in the numbered slot. */
-  const load = (img, slot, shrink, enlarge) => {
+  const load = (img, slot, shrink, enlarge, sideways = gl.CLAMP_TO_EDGE) => {
     const texture = gl.createTexture()
     gl.activeTexture(gl.TEXTURE0 + slot)
     gl.bindTexture(gl.TEXTURE_2D, texture)
@@ -297,23 +305,20 @@ export async function mountGlobe(stage, { places, hub, still, onGiveUp }) {
     const set = (k, v) => gl.texParameteri(gl.TEXTURE_2D, k, v)
     set(gl.TEXTURE_MIN_FILTER, shrink)
     set(gl.TEXTURE_MAG_FILTER, enlarge)
-    set(gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
+    set(gl.TEXTURE_WRAP_S, sideways) // the world picture joins up around the back
     set(gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
     return texture
   }
   pictures.forEach((img, i) =>
-    i < 2 ? load(img, i, gl.LINEAR_MIPMAP_LINEAR, gl.LINEAR) : load(img, i, gl.NEAREST, gl.NEAREST),
+    i < 2
+      ? load(img, i, gl.LINEAR_MIPMAP_LINEAR, gl.LINEAR, i ? gl.REPEAT : gl.CLAMP_TO_EDGE)
+      : load(img, i, gl.NEAREST, gl.NEAREST, i === 3 ? gl.REPEAT : gl.CLAMP_TO_EDGE),
   )
   const ground = ([at, index]) => mesh(gl, surface, [['aGeo', 2, at]], index)
   const drawAsia = ground(grid(92, 3, 128, 25, 300, 190)),
-    drawPacific = ground(grid(60, -50, 250, 60, 300, 180)),
-    drawRest = [
-      ground(grid(-110, -90, 60, 90, 60, 60)),
-      ground(grid(60, 60, 250, 90, 60, 12)),
-      ground(grid(60, -90, 250, -50, 60, 16)),
-    ]
+    drawWorld = ground(grid(0, -90, 360, 90, 400, 200))
 
-  /* Close-ups of the island countries. One shows at a time. */
+  /* Close-ups of the islands and Virginia. One shows at a time. */
   const closeUps = {}
   let shown = null, // the close-up on screen, and how far it has faded in
     near = 0
@@ -342,12 +347,15 @@ export async function mountGlobe(stage, { places, hub, still, onGiveUp }) {
       ),
     ),
   )
+  const spotOf = (p) => [p.pins[0].lon, p.pins[0].lat]
   const arcs = places
     .filter((p) => p.pins.length && p.pins[0].lon !== hub[0])
     .map((p) => ({
       place: p,
-      draw: mesh(gl, ink, ...ribbons([arc(hub, [p.pins[0].lon, p.pins[0].lat])])),
+      draw: mesh(gl, ink, ...ribbons([p.first ? arc(spotOf(p), hub) : arc(hub, spotOf(p))])),
     }))
+    // the link into the hub comes first, then the links out of it
+    .sort((a, b) => (b.place.first ? 1 : 0) - (a.place.first ? 1 : 0))
   const drawHalo = mesh(
     gl,
     halo,
@@ -367,7 +375,8 @@ export async function mountGlobe(stage, { places, hub, still, onGiveUp }) {
     glow = 1,
     place = places[0],
     trip = null
-  const cam = { lon: 205, lat: 14, high: 2.6 } // starts over Hawaiʻi, then flies west
+  const cam = { lon: 278, lat: 26, high: 3.1 } // opens over Virginia, then turns west
+  let turning = !still // the overview turns by itself until someone drags it
   const nudge = { lon: 0, lat: 0, vLon: 0, vLat: 0, held: false } // from dragging
   const lean = { x: 0, y: 0, tx: 0, ty: 0 }
 
@@ -378,8 +387,15 @@ export async function mountGlobe(stage, { places, hub, still, onGiveUp }) {
   function go(next) {
     place = next
     fetchCloseUp(next.number)
-    const to = { lon: next.view[0], lat: next.view[1], high: height(next) }
+    turning = !still && !next.number
     const from = { ...cam, lon: cam.lon + nudge.lon, lat: cam.lat + nudge.lat }
+    // the overview picks up from wherever the globe is. A place is reached the short way round.
+    const lon = turning ? from.lon : next.view[0]
+    const to = {
+      lon: lon - Math.round((lon - from.lon) / 360) * 360,
+      lat: next.view[1],
+      high: height(next),
+    }
     nudge.lon = nudge.lat = nudge.vLon = nudge.vLat = 0
     if (still) {
       Object.assign(cam, to)
@@ -395,7 +411,7 @@ export async function mountGlobe(stage, { places, hub, still, onGiveUp }) {
   function draw() {
     const wide = W > 900 // the words sit over the left of the map
     const lon = cam.lon + nudge.lon + lean.x * 3 * cam.high,
-      lat = Math.max(-40, Math.min(48, cam.lat + nudge.lat + lean.y * 2 * cam.high))
+      lat = Math.max(-50, Math.min(62, cam.lat + nudge.lat + lean.y * 2 * cam.high))
     const up = point(lon, lat),
       north = norm(cross(up, cross([0, 1, 0], up)))
     // closer in, look toward the horizon. Farther out, look straight down.
@@ -443,9 +459,9 @@ export async function mountGlobe(stage, { places, hub, still, onGiveUp }) {
       gl.uniform4fv(u.uBox, shown ? shown.box : [0, 0, 1, 1])
       gl.uniformMatrix4fv(u.uView, false, view)
       gl.uniform1i(u.uAsia, 0)
-      gl.uniform1i(u.uPacific, 1)
+      gl.uniform1i(u.uWorld, 1)
       gl.uniform1i(u.uAsiaId, 2)
-      gl.uniform1i(u.uPacificId, 3)
+      gl.uniform1i(u.uWorldId, 3)
       gl.uniform1f(u.uRelief, relief)
     }
     gl.useProgram(surface.p)
@@ -460,8 +476,7 @@ export async function mountGlobe(stage, { places, hub, still, onGiveUp }) {
     drawAsia()
     if (shown && near) shown.draw()
     gl.uniform1i(surface.u.uPart, 0)
-    drawPacific()
-    drawRest.forEach((d) => d())
+    drawWorld()
 
     gl.useProgram(ink.p)
     common(ink)
@@ -476,10 +491,13 @@ export async function mountGlobe(stage, { places, hub, still, onGiveUp }) {
     gl.uniform1f(ink.u.uHug, 0)
     arcs.forEach(({ place: p, draw: drawArc }, i) => {
       const on = p === place,
-        quiet = place.number && !on
+        quiet = place.number && !on && !place.hub
       gl.uniform1f(ink.u.uWide, (on ? 3.4 : 2.4) * sharp)
       gl.uniform1f(ink.u.uRun, still ? 0.5 : (clock * 0.16 + i * 0.137) % 1)
-      gl.uniform1f(ink.u.uDraw, still ? 1 : Math.min(1, Math.max(0, clock * 0.5 - 0.3 - i * 0.12)))
+      gl.uniform1f(
+        ink.u.uDraw,
+        still ? 1 : Math.min(1, Math.max(0, clock * 0.5 - (p.first ? 0.3 : 1.2 + i * 0.12))),
+      )
       gl.uniform4f(ink.u.uInk, 0.98, 0.76, 0.34, quiet ? 0.22 : on ? 0.95 : 0.7)
       drawArc()
     })
@@ -507,6 +525,7 @@ export async function mountGlobe(stage, { places, hub, still, onGiveUp }) {
       size()
     } else giveUp()
   })
+  let pace360 = 0 // how fast the overview turns, in degrees a second
   function tick(now) {
     raf = requestAnimationFrame(tick)
     if (last && now - last < 14) return
@@ -528,6 +547,13 @@ export async function mountGlobe(stage, { places, hub, still, onGiveUp }) {
       cam.high = from.high * Math.pow(to.high / from.high, e) + Math.sin(e * Math.PI) * trip.hop
       if (trip.t === 1) trip = null
     }
+    if (turning && !trip) {
+      // the far side of the world, with nothing marked on it, passes faster
+      const at = ((cam.lon % 360) + 360) % 360,
+        busy = at > 105 && at < 290
+      pace360 += ((busy ? 5 : 16) - pace360) * (1 - Math.exp(-1.2 * dt))
+      cam.lon -= pace360 * dt
+    }
     if (!nudge.held) {
       nudge.lon += nudge.vLon * dt
       nudge.lat += nudge.vLat * dt
@@ -539,10 +565,9 @@ export async function mountGlobe(stage, { places, hub, still, onGiveUp }) {
     lean.y += (lean.ty - lean.y) * (1 - Math.exp(-3 * dt))
     draw()
   }
-  /** Dragging stops at the edge of the map data. */
+  /** Dragging stops short of the poles. */
   function keepNear() {
-    nudge.lon = Math.max(78 - cam.lon, Math.min(228 - cam.lon, nudge.lon))
-    nudge.lat = Math.max(-34 - cam.lat, Math.min(44 - cam.lat, nudge.lat))
+    nudge.lat = Math.max(-45 - cam.lat, Math.min(60 - cam.lat, nudge.lat))
   }
   const sleep = () => {
     cancelAnimationFrame(raf)
@@ -573,6 +598,8 @@ export async function mountGlobe(stage, { places, hub, still, onGiveUp }) {
     if (e.button) return
     canvas.setPointerCapture(e.pointerId)
     nudge.held = true
+    turning = false
+    pace360 = 0
     nudge.vLon = nudge.vLat = 0
     px = e.clientX
     py = e.clientY

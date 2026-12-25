@@ -24,7 +24,7 @@
  * WHAT THIS FILE IS
  *   Runs the HINA card on the home page. Each place has a button and a short
  *   text. Pressing a button shows the text and flies the 3D globe
- *   (3d/globe.js) there. Without 3D a still picture of the map stays in place
+ *   (3d/globe.js) there. Overview sets the globe turning. Without 3D a still picture of the map stays in place
  *   and the buttons still work. With reduced motion the globe jumps instead of
  *   flying and nothing moves by itself.
  *
@@ -40,6 +40,10 @@
  *   - data-place ... its number in the map data (0 is the overview)
  *   - data-view .... where the camera goes: longitude, latitude, height
  *                    (smaller is closer). Longitudes run 0 to 360.
+ *   - data-still-view .. the same, for visitors who asked for less motion. The
+ *                    overview uses it, since their globe doesn't turn by itself.
+ *   - data-hub ..... the operations center, where the arcs meet
+ *   - data-first ... the office whose arc runs into the hub
  *   - data-pins .... towns, as "Name,longitude,latitude" split by ";"
  *   - its text ..... the paragraph whose id is in aria-controls
  */
@@ -49,12 +53,15 @@ export function startHinaMap(card) {
   const stage = card.querySelector('.map-stage'),
     tags = card.querySelector('.map-tags'),
     buttons = [...card.querySelectorAll('[data-place]')]
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches
   let globe = null
 
   const places = buttons.map((button) => ({
     button,
     number: +button.dataset.place,
-    view: button.dataset.view.split(',').map(Number),
+    hub: button.hasAttribute('data-hub'),
+    first: button.hasAttribute('data-first'),
+    view: ((still && button.dataset.stillView) || button.dataset.view).split(',').map(Number),
     // the first town also carries the country's name when the whole map is showing
     pins: (button.dataset.pins || '')
       .split(';')
@@ -97,11 +104,11 @@ export function startHinaMap(card) {
       near.disconnect()
       try {
         const { mountGlobe } = await import('./3d/globe.js')
-        const hub = places.find((p) => p.button.hasAttribute('data-hub')).pins[0]
+        const hub = places.find((p) => p.hub).pins[0]
         globe = await mountGlobe(stage, {
           places,
           hub: [hub.lon, hub.lat],
-          still: matchMedia('(prefers-reduced-motion: reduce)').matches,
+          still,
           onGiveUp: () => {
             globe = null
             card.classList.remove('is-3d')
