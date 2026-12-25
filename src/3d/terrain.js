@@ -22,7 +22,7 @@
  * ============================================================================
  *
  * WHAT THIS FILE IS
- *   The home hero's contour map as a real 3D landscape. It opens as the flat
+ *   The contour map behind the page headline as a real 3D landscape. It opens as the flat
  *   map seen from straight above, then the camera swings down and the map
  *   turns out to be a mountain, with the Apex mark standing on its summit.
  *     - Moving the pointer moves the summit and leans the camera a little.
@@ -30,16 +30,19 @@
  *     - Every few seconds a ring of light runs down the slopes: the "signal".
  *
  * WHERE IT APPEARS
- *   The home page hero, on screens that can draw 3D. home.js loads this file
- *   only when it is needed. Visitors who ask for reduced motion, and browsers
- *   without 3D graphics, get the flat map (flat-map.js) instead.
+ *   The home page hero (started by home.js) and the header of every inner page
+ *   (started by page.js), on screens that can draw 3D. It loads only when it is
+ *   needed. Visitors who ask for reduced motion, and browsers without 3D
+ *   graphics, get the flat map (flat-map.js) on the home page and the still
+ *   picture (topo-bg.webp) on the others.
  *
  * DEPENDS ON
- *   gl.js, and #hero in index.html. Colors match home.css (--stage, --amber).
+ *   gl.js, and the header element it is given. Colors match home.css (--stage, --amber).
  *
  * HOW TO EDIT
  *   - Mountain height, width .... HEIGHT here, and `mountain` in the FIELD shader.
  *   - Where it stands on screen . `frame()` below ("shift", -1 to 1).
+ *   - A page's own mountain ..... `seed`. Each number gives different ridges.
  *   - Camera angle .............. LOW (degrees above the ground).
  *   - Lines per unit of height .. STEP. Smaller draws more lines.
  *   - Signal ring timing ........ PULSE (seconds between rings).
@@ -78,7 +81,7 @@ const num = (n) => n.toFixed(3) // numbers written into shader code need a decim
 /* The shape of the ground: rolling hills, the main mountain with its ridges, and planted peaks. */
 const FIELD = `
 uniform vec2 uSummit;
-uniform float uRise, uTime;
+uniform float uRise, uTime, uSeed; // uSeed gives each page its own ridges and hills
 uniform vec3 uPeaks[5];
 uint mixBits(uvec2 q){ q = 1103515245u*((q>>1u)^q.yx); uint n = 1103515245u*(q.x^(q.y>>3u)); return n^(n>>16u); }
 vec2 slope(ivec2 c){ float a = float(mixBits(uvec2(c+4096))&65535u)*9.58738e-5; return vec2(cos(a),sin(a)); }
@@ -96,7 +99,7 @@ float ridges(vec2 p){
 float mountain(float r){ return .2*exp(-r*r*.3)+.8*exp(.35-sqrt(.1225+r*r*1.05)); }
 // long spurs that run down from the summit, bent so no two are alike
 float spurs(vec2 d, float r){
-  float a = atan(d.y,d.x)+.5*noise(d*.7+2.)+.22*r;
+  float a = atan(d.y,d.x)+uSeed+.5*noise(d*.7+2.+uSeed)+.22*r;
   float s = abs(sin(a*2.5+.5+.35*sin(a+1.)));
   float k = abs(sin(a*5.5+1.1+.5*sin(a*2.)));
   return 1.-(.72*sqrt(s*s+.01)+.28*sqrt(k*k+.01)*smoothstep(.5,1.6,r));
@@ -105,9 +108,9 @@ float ground(vec2 p){
   float r = distance(p,uSummit);
   float open = smoothstep(0.,1.5,r);
   vec2 bend = p+.38*vec2(noise(p*.8+9.),noise(p*.8-5.)); // warps the ridges so they wander
-  float hills = .42*noise(p*.42+3.1)+.2*noise(p*.95-1.7)+.16;
-  hills += .55*smoothstep(3.,9.,-p.y)*(ridges(p*.33+7.)-.15);
-  float h = hills*open + ${num(HEIGHT)}*mountain(r)*mix(1.,.36+.86*spurs(p-uSummit,r)+.62*ridges(bend*1.05+4.7),smoothstep(.0,1.3,r)*.95);
+  float hills = .42*noise(p*.42+3.1+uSeed)+.2*noise(p*.95-1.7+uSeed)+.16;
+  hills += .55*smoothstep(3.,9.,-p.y)*(ridges(p*.33+7.+uSeed)-.15);
+  float h = hills*open + ${num(HEIGHT)}*mountain(r)*mix(1.,.36+.86*spurs(p-uSummit,r)+.62*ridges(bend*1.05+4.7+uSeed),smoothstep(.0,1.3,r)*.95);
   for(int i=0;i<5;i++){
     float q = distance(p,uPeaks[i].xy);
     h += uPeaks[i].z*(.5*exp(-q*q*5.)+.5*exp(1.-sqrt(1.+q*q*26.)))*mix(1.,.6+.7*ridges(p*1.4),smoothstep(0.,.4,q));
@@ -244,11 +247,13 @@ const mix = (a, b, t) => a + (b - a) * t
 const smooth = (t) => t * t * t * (t * (t * 6 - 15) + 10)
 
 /**
- * Starts the mountain inside `hero`. Returns false when 3D isn't available.
- * `onPlant(count)` runs after each planted peak. `onGiveUp()` runs if 3D stops
+ * Starts the mountain inside `hero`, behind its words. Returns false when 3D
+ * isn't available. `under` is the element the mountain goes right after (left
+ * out, it goes first). `seed` picks the shape. `aside` rests the summit
+ * farther right on wide screens, clear of anything in front of it. `onPlant(count)` runs after each planted peak. `onGiveUp()` runs if 3D stops
  * working or runs too slowly, after everything here has been cleaned up.
  */
-export function startTerrain(hero, { onPlant, onGiveUp }) {
+export function startTerrain(hero, { under, seed = 0, aside = 0, onPlant, onGiveUp }) {
   const canvas = document.createElement('canvas')
   canvas.className = 'terrain'
   canvas.setAttribute('aria-hidden', 'true')
@@ -294,7 +299,8 @@ export function startTerrain(hero, { onPlant, onGiveUp }) {
   label.className = 'summit-label'
   label.setAttribute('aria-hidden', 'true')
   label.textContent = 'APEX'
-  document.getElementById('topo').after(canvas, label)
+  if (under) under.after(canvas, label)
+  else hero.prepend(canvas, label)
 
   let W = 1,
     H = 1,
@@ -305,7 +311,8 @@ export function startTerrain(hero, { onPlant, onGiveUp }) {
     clock = 0,
     last = 0,
     camera = null
-  const summit = { x: 0, z: 0, tx: 0, tz: 0 } // eases from x, z toward tx, tz
+  const rest = innerWidth < 961 ? 0 : aside
+  const summit = { x: rest, z: 0, tx: rest, tz: 0 } // eases from x, z toward tx, tz
   const lean = { x: 0, y: 0, tx: 0, ty: 0 } // the pointer's pull on the camera, -1 to 1
   const peaks = [] // [x, z, height now, full height]
   const peakData = new Float32Array(15)
@@ -372,6 +379,7 @@ export function startTerrain(hero, { onPlant, onGiveUp }) {
     gl.uniform2f(ground.u.uSize, canvas.width, canvas.height)
     gl.uniform1f(ground.u.uRise, rise)
     gl.uniform1f(ground.u.uTime, clock)
+    gl.uniform1f(ground.u.uSeed, seed)
     gl.uniform1f(ground.u.uTop, top)
     gl.uniform1f(ground.u.uPhone, c.phone ? 1 : 0)
     drawGround()
@@ -462,15 +470,16 @@ export function startTerrain(hero, { onPlant, onGiveUp }) {
     summit.tx = Math.max(-HALF_X * 0.7, Math.min(HALF_X * 0.7, reach))
   }
   const leave = () => {
-    summit.tx = summit.tz = lean.tx = lean.ty = 0
+    summit.tx = rest
+    summit.tz = lean.tx = lean.ty = 0
   }
   const plant = (e) => {
-    if (e.target.closest('a,button')) return
+    if (e.target.closest('a,button,.phone-stage') || String(getSelection())) return
     const g = groundAt(e.clientX, e.clientY)
     if (!g || g[1] < -8) return
     peaks.push([g[0], g[1], 0, 0.95])
     if (peaks.length > 5) peaks.shift()
-    onPlant(peaks.length)
+    onPlant?.(peaks.length)
   }
   const lost = (e) => {
     e.preventDefault()
