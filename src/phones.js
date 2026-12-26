@@ -8,7 +8,6 @@
  *
  *       A P E X   D E V E L O P M E N T   S T U D I O   L L C
  *       https://apexdevelopmentstudio.com
- *       joemcmullin@apexdevelopmentstudio.com
  *
  *   Built with plain HTML, CSS and JavaScript, bundled by Vite.
  *
