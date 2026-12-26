@@ -74,7 +74,7 @@ const SECTIONS = [
   {
     h: 'ENTERTAINMENT CONTENT',
     body: [
-      'Applications dealing with tarot, astrology, runes, or similar traditions — including Gleaming Beacon — are provided for reflection and entertainment. They are not predictive, and they are not a substitute for professional advice of any kind, whether medical, legal, financial, or psychological.',
+      'Applications dealing with tarot, astrology, runes, or similar traditions are provided for reflection and entertainment. They are not predictive, and they are not a substitute for professional advice of any kind, whether medical, legal, financial, or psychological.',
     ],
   },
   {
@@ -119,7 +119,7 @@ const SECTIONS = [
 
 export const PAGE = {
   title: 'Terms',
-  updated: '3 August 2026',
+  updated: '25 December 2026',
   lede: 'The plain-language agreement between you and Apex Development Studio LLC covering this website and the applications we publish.',
   sections: SECTIONS,
 }
