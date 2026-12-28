@@ -22,7 +22,7 @@
            header (partials/nav.html), hero with the live contour map,
            scrolling word strip, Executive advisory (#advisory), the numbers
            band, Work (#work: the HINA map, federal and military customers
-           and the "Need it built" card), the Descent film (#film), Founder (#founder), the contact form (#contact), footer
+           and the "Need it built" card), the Descent film (#film), Experience (#experience), the contact form (#contact), footer
            (partials/footer.html).
          HOW TO EDIT
            - Words on the page ...... the <body> below.
@@ -31,7 +31,7 @@
            - Title, description,
              link preview ........... the <title> and <meta> tags below.
            - Structured data ........ the application/ld+json block below
-                                      (company, founder, services, apps).
+                                      (company, services, apps).
            - Animations and form .... src/home.js and src/forms.js.
            - Styles ................. src/home.css. -->
     <meta charset="UTF-8" />
@@ -49,7 +49,7 @@
     <meta property="og:site_name" content="Apex Development Studio LLC" />
     <meta property="og:url" content="https://apexdevelopmentstudio.com/" />
     <meta property="og:title" content="Apex Development Studio LLC | Built to hold up in the field." />
-    <meta property="og:description" content="Executive advisory on technology, cybersecurity and operations, from a 22-year Army veteran and federal IT leader." />
+    <meta property="og:description" content="Executive advisory on technology, cybersecurity and operations, backed by 22 years of Army service and two decades in federal IT." />
     <meta property="og:image" content="https://apexdevelopmentstudio.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -57,7 +57,7 @@
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Apex Development Studio LLC | Built to hold up in the field." />
-    <meta name="twitter:description" content="Executive advisory on technology, cybersecurity and operations, from a 22-year Army veteran and federal IT leader." />
+    <meta name="twitter:description" content="Executive advisory on technology, cybersecurity and operations, backed by 22 years of Army service and two decades in federal IT." />
     <meta name="twitter:image" content="https://apexdevelopmentstudio.com/og-image.png" />
 
     <script type="application/ld+json">
@@ -75,9 +75,6 @@
    "image": "https://apexdevelopmentstudio.com/og-image.png",
    "email": "support@apexdevelopmentstudio.com",
    "description": "Veteran-owned executive advisory in Northern Virginia. Apex advises organizational leaders on technology, cybersecurity and operations, leads large-scale operation transformations, and builds native apps and mission-driven websites.",
-   "founder": {
-    "@id": "https://apexdevelopmentstudio.com/#joe"
-   },
    "address": {
     "@type": "PostalAddress",
     "addressLocality": "Aldie",
@@ -118,8 +115,7 @@
    ],
    "sameAs": [
     "https://apps.apple.com/app/id6760089056",
-    "https://play.google.com/store/apps/details?id=com.apexdevelopmentstudio.journeytracker",
-    "https://github.com/joemcmullin/ApexDevelopmentStudio"
+    "https://play.google.com/store/apps/details?id=com.apexdevelopmentstudio.journeytracker"
    ],
    "makesOffer": [
     {
@@ -199,34 +195,6 @@
     "@id": "https://apexdevelopmentstudio.com/#org"
    },
    "inLanguage": "en-US"
-  },
-  {
-   "@type": "Person",
-   "@id": "https://apexdevelopmentstudio.com/#joe",
-   "name": "Joe McMullin",
-   "jobTitle": "Founder and Principal",
-   "worksFor": {
-    "@id": "https://apexdevelopmentstudio.com/#org"
-   },
-   "url": "https://joemcmullin.com",
-   "sameAs": [
-    "https://www.linkedin.com/in/joemcmullin",
-    "https://github.com/joemcmullin",
-    "https://joemcmullin.com"
-   ],
-   "alumniOf": [
-    {
-     "@type": "CollegeOrUniversity",
-     "name": "Fountainhead College of Technology"
-    }
-   ],
-   "knowsAbout": [
-    "Program management",
-    "Cloud engineering",
-    "Cybersecurity",
-    "iOS development",
-    "Android development"
-   ]
   },
   {
    "@type": "SoftwareApplication",
@@ -340,7 +308,7 @@
           <div class="eyebrow">Executive advisory</div>
           <h2>For missions that cannot fail.</h2>
         </div>
-        <p>Apex works with leaders whose systems carry real weight: public trust, sensitive data, people in the field. You get one senior advisor who has led the work himself, from the first risk assessment to the team that keeps it running.</p>
+        <p>Apex works with leaders whose systems carry real weight: public trust, sensitive data, people in the field. You get one senior advisor who has led this work firsthand, from the first risk assessment to the team that keeps it running.</p>
       </div>
       <div class="caps">
         <div class="cap">
@@ -366,10 +334,10 @@
   </section>
 
   <div class="wrap">
-    <div class="nums" aria-label="Founder experience in numbers">
+    <div class="nums" aria-label="Experience in numbers">
       <div class="num"><b>22</b><span>years of military service</span></div>
       <div class="num"><b>18</b><span>years in enterprise and federal IT</span></div>
-      <div class="num"><b>3</b><span>federal and military agencies whose cyber teams he led</span></div>
+      <div class="num"><b>3</b><span>federal and military agencies with cyber teams led</span></div>
       <div class="num"><b>6</b><span>national information-assurance certifications</span></div>
     </div>
   </div>
@@ -381,7 +349,7 @@
           <div class="eyebrow">Work</div>
           <h2>Advising leaders. <span class="amber">Delivering at federal scale.</span></h2>
         </div>
-        <p>Current advisory work, and the federal and military customers Joe has served while leading secure systems, operations and modernization.</p>
+        <p>Current advisory work, and the federal and military customers served while leading secure systems, operations and modernization.</p>
       </div>
 
       <div class="work">
@@ -451,7 +419,7 @@
               </div>
               <span class="owner">Apex product</span>
               <h3>Credential Case</h3>
-              <p>Licenses, certifications and CE records in one private place on a nurse's own phone, with renewal countdowns, a CE log and a PCS checklist. Built by a veteran, with military spouses in mind. Available now on iPhone and iPad. The Android app is pending on Google Play.</p>
+              <p>Licenses, certifications and CE records in one private place on a nurse's own phone, with renewal countdowns, a CE log and a PCS checklist. Built with military spouses in mind. Available now on iPhone and iPad. The Android app is pending on Google Play.</p>
               <ul class="chips"><li class="chip">iPhone</li><li class="chip">iPad</li><li class="chip next">Android: pending on Google Play</li></ul>
               <div class="actions">
                 <span class="store-badges"><a class="store-badge apple" href="https://apps.apple.com/us/app/id6846615842" target="_blank" rel="noopener" aria-label="Download Credential Case on the App Store"><img src="/media/badges/download-on-the-app-store-black.svg" alt="Download on the App Store" width="144" height="48" loading="lazy" decoding="async"></a></span>
@@ -526,21 +494,14 @@
     </div>
   </section>
 
-  <section id="founder">
+  <section id="experience">
     <div class="wrap">
-      <div class="founder-head">
+      <div class="exp-head">
         <div>
-          <div class="eyebrow">Founder</div>
-          <h2>Built on service. <span class="amber">Led from the field.</span></h2>
+          <div class="eyebrow">Experience</div>
+          <h2>The experience behind <span class="amber">every engagement.</span></h2>
         </div>
-        <div>
-          <p>Joe served 22 years in the U.S. Army, rising to senior leadership and running operations worldwide. He then spent two decades leading secure infrastructure, cybersecurity and modernization programs for federal agencies and global companies. Apex brings that experience to your organization.</p>
-          <div class="who">
-            <div class="av" aria-hidden="true">JM</div>
-            <div><b>Joe McMullin</b><small>Founder &amp; Principal · Veteran</small></div>
-          </div>
-          <a class="cap-link" href="/about/" style="margin-top:16px;display:inline-block;color:var(--amber)">Full biography →</a>
-        </div>
+        <p>The founder served 22 years in the United States Army, running operations worldwide, and spent two decades leading secure infrastructure, cybersecurity and modernization programs for federal agencies and global companies. Apex brings that experience to your organization.</p>
       </div>
     </div>
   </section>
@@ -549,7 +510,7 @@
     <div class="wrap">
       <div class="intro">
         <h2>Have a mission that needs to work?</h2>
-        <p>An ATO on the line, a move to the cloud, an operation that has to change, or an app to build. Tell Joe what you're facing. He reads every message personally.</p>
+        <p>An ATO on the line, a move to the cloud, an operation that has to change, or an app to build. Tell us what you're facing. Every message is read personally.</p>
         <small>Prefer email? support@apexdevelopmentstudio.com</small>
       </div>
       <form class="msg" id="msgForm" novalidate>

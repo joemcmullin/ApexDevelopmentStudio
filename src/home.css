@@ -46,7 +46,7 @@
  *   - HINA card and map ........ "work tiles"
  *   - Advisory columns ......... "capabilities"
  *   - Numbers band ............. "numbers"
- *   - Founder and biography .... "founder" and "personal project"
+ *   - Experience section ....... "experience"
  *   - "Need it built" card ..... "pipeline"
  *   - Descent film ............. "descent film" (home page, player: film.js)
  *   - Announcement strip ....... "news bar" (home page, above the hero)
@@ -1142,58 +1142,31 @@ section {
   }
 }
 
-/* ---------- founder: heading and "Joe McMullin" card. The rules from .cols on
-   dress the full biography on the About page. ---------- */
-.founder-head {
+/* ---------- experience: heading and paragraph on the home page ---------- */
+.exp-head {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: clamp(32px, 6vw, 80px);
+  gap: clamp(20px, 6vw, 80px);
   align-items: end;
 }
-.founder-head h2 {
+.exp-head h2 {
   font-size: clamp(34px, 4.6vw, 58px);
   line-height: 1.05;
   font-weight: 800;
   margin-top: 16px;
 }
-.founder-head p {
+.exp-head p {
   color: var(--ink-2);
-  margin: 0 0 24px;
+  margin: 0;
   max-width: 52ch;
 }
-.who {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.who .av {
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--amber);
-  color: var(--paper-ink);
-  font-weight: 800;
-  font-size: 20px;
-  flex: none;
-}
-.who b {
-  display: block;
-  font-size: 18px;
-}
-.who small {
-  color: var(--muted);
-  font-family: var(--f-mono);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-}
 @media (max-width: 860px) {
-  .founder-head {
+  .exp-head {
     grid-template-columns: 1fr;
   }
 }
 
+/* three columns of short text (About page) */
 .cols {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1224,149 +1197,6 @@ section {
     grid-template-columns: 1fr;
   }
 }
-.cred {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 0 clamp(24px, 3vw, 40px);
-  margin-top: 36px;
-}
-.cred dl {
-  margin: 0;
-  display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
-}
-.cred dt,
-.cred dd {
-  margin: 0;
-  padding: 12px 0;
-  border-top: 1px solid var(--line);
-}
-.cred dt {
-  font-family: var(--f-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-  padding-top: 15px;
-}
-.cred dd {
-  font-size: 15px;
-}
-@media (max-width: 760px) {
-  .cred {
-    grid-template-columns: 1fr;
-  }
-  .cred dl {
-    grid-template-columns: 1fr;
-  }
-  .cred dd {
-    border-top: 0;
-    padding-top: 0;
-  }
-}
-.comp {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 28px;
-}
-
-/* personal project: drifting Milky Way panorama (About page) */
-.personal {
-  display: block;
-  margin-top: 36px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  overflow: hidden;
-  position: relative;
-  text-decoration: none;
-  color: var(--ink);
-  background: #050608;
-}
-.pano {
-  position: relative;
-  height: clamp(220px, 28vw, 320px);
-  overflow: hidden;
-}
-.pano img {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 150%;
-  height: auto;
-  max-width: none;
-  transform: translate(0, -50%);
-  /* pans across in 70 seconds, then back. --pano-w (the frame width) is set by
-     page.js. */
-  animation: drift 70s ease-in-out infinite alternate;
-  transform-origin: 50% 50%;
-}
-.pano::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(5, 6, 8, 0.85) 0%,
-    rgba(5, 6, 8, 0.35) 45%,
-    transparent 70%
-  );
-}
-@keyframes drift {
-  from {
-    transform: translate(0, -50%) scale(1);
-  }
-  to {
-    transform: translate(calc(-100% + var(--pano-w, 900px)), -47%) scale(1.04);
-  }
-}
-.personal-cap {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 8px;
-  padding: clamp(20px, 3vw, 36px);
-  max-width: 520px;
-}
-.personal-cap .tag {
-  font-family: var(--f-mono);
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--amber);
-}
-.personal-cap b {
-  font-size: clamp(22px, 2.4vw, 30px);
-  line-height: 1.15;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-}
-.personal-cap .meta-line {
-  font-family: var(--f-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  color: var(--ink-2);
-}
-.personal-cap .go {
-  margin-top: 6px;
-  font-weight: 700;
-  color: var(--amber);
-}
-.personal:hover .go {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-@media (prefers-reduced-motion: reduce) {
-  .pano img {
-    animation: none;
-  }
-}
-
 /* ---------- pipeline: the "Need it built, too?" card at the end of Work ---------- */
 .pipe {
   border: 1px solid var(--line);
@@ -1393,7 +1223,7 @@ section {
   }
 }
 
-/* ---------- descent film: "Studio film" on the home page, above Founder (player: film.js) ---------- */
+/* ---------- descent film: "Studio film" on the home page, above Experience (player: film.js) ---------- */
 .film {
   border-top: 1px solid var(--line);
 }
@@ -2378,12 +2208,6 @@ form.msg {
   .orgs-group > ul > li {
     min-height: 0;
   }
-}
-.bio-note {
-  margin: 24px 0 0;
-  font-size: 13px;
-  color: var(--ink-2);
-  max-width: 80ch;
 }
 .org-medal {
   width: 64px;

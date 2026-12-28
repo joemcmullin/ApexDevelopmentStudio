@@ -639,36 +639,6 @@
   background: #2a251c;
 }
 
-/* the about page reuses the biography styles from home.css (.cols, .cred, .comp, .personal) */
-.about-portrait {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  margin-top: 28px;
-}
-.about-portrait .av {
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--amber);
-  color: var(--paper-ink);
-  font-weight: 800;
-  font-size: 24px;
-  flex: none;
-}
-.about-portrait b {
-  display: block;
-  font-size: 19px;
-  color: var(--ink);
-}
-.about-portrait small {
-  font-family: var(--f-mono);
-  font-size: 12px;
-  color: var(--muted);
-}
-
 /* website gallery (web development page) */
 .gallery-h {
   font-size: clamp(26px, 3vw, 36px);

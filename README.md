@@ -32,7 +32,7 @@ flowchart LR
 | Executive advisory | Three columns: Security & ATO, Technology strategy, Operations transformation |
 | Numbers | 22 / 18 / 3 / 6, slot-reel digits that spin in and land as the band reaches mid-screen |
 | Work | **HINA** card with an interactive 3D globe of the whole Earth: an arc from Middleburg, Virginia to Hawaiʻi, then arcs on to Asia and the Pacific, and nine places to fly to, each with a short note, federal and military customers served (agency medallions), and a "Need it built, too?" card linking to Build |
-| Founder | "Built on service. Led from the field." A short introduction that links to the full biography on `/about/` |
+| Experience | "The experience behind every engagement." One short, unnamed paragraph on the background Apex draws on |
 | Contact | Compact amber band with the contact form |
 
 ## Other pages
@@ -42,7 +42,7 @@ flowchart LR
 | `/services/` | Services overview and the 6-step process (Discovery → Security, before design → Design → Build → Launch → Support) |
 | `/services/ios-app-development/`, `/services/android-app-development/`, `/services/web-development/` | Service pages with FAQs |
 | `/work/journey-tracker/` | Journey Tracker case study |
-| `/about/` | Founder biography |
+| `/about/` | "Built on service." How the experience behind Apex shapes the work. No name, title or personal links |
 | `/start/` | Standalone 4-step project intake |
 | `/404.html` | Branded not-found page |
 
