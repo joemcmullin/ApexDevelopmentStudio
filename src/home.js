@@ -32,6 +32,8 @@
  *     2. HINA map ........... a 3D globe of the places HINA works in
  *                             (3d/globe.js) with a button for each place
  *                             (hina-map.js).
+ *        Descent film ....... swaps the picture for the player on click
+ *                             (film.js).
  *     3. Numbers band ....... the 22 / 18 / 3 / 6 figures spin in like slot
  *                             reels and land on the real numbers.
  *   It also starts the contact form (forms.js) and the phone menu (nav.js).
@@ -42,8 +44,9 @@
  *
  * DEPENDS ON
  *   home.css (loaded from here), flat-map.js, 3d/terrain.js, phones.js,
- *   hina-map.js, forms.js, nav.js, analytics.js, and these elements in
- *   index.html: #hero, #topo, #legend, .prod .phone, #hinaMap and .nums.
+ *   hina-map.js, film.js, forms.js, nav.js, analytics.js, and these elements in
+ *   index.html: #hero, #topo, #legend, .prod .phone, #hinaMap,
+ *   #filmStage and .nums.
  *
  * HOW TO EDIT
  *   - The numbers ............ type them in the .nums band in index.html. The
@@ -65,6 +68,7 @@ import './home.css'
 import { startFlatMap } from './flat-map.js'
 import { startPhones } from './phones.js'
 import { startHinaMap } from './hina-map.js'
+import { startFilm } from './film.js'
 import { initForms } from './forms.js'
 import { initNav } from './nav.js'
 import { startAnalytics } from './analytics.js'
@@ -104,6 +108,9 @@ import { startAnalytics } from './analytics.js'
 
   /* ================= HINA: the 3D globe and its places ================= */
   startHinaMap(document.getElementById('hinaMap'))
+
+  /* ================= Descent: the film plays when asked ================= */
+  startFilm(document.getElementById('filmStage'))
 
   /* ================= numbers: slot-reel digits =================
      Each digit becomes a reel. Reels spin while the band scrolls into view,
