@@ -22,8 +22,7 @@
  *
  * WHAT THIS FILE IS
  *   Loads the shared styles, starts whichever form the page carries, the
- *   phone menu and analytics, raises the 3D mountain in the page header, and
- *   sizes the About page's drifting panorama.
+ *   phone menu and analytics, and raises the 3D mountain in the page header.
  *
  * WHERE IT APPEARS
  *   Build (/services/), the iOS, Android and Web service pages, the Journey
@@ -81,11 +80,3 @@ if (header) {
 
 // Journey Tracker case study: the 3D phone and its screen buttons.
 startPhoneStage(document.querySelector('.phone-stage'))
-
-// About page: the drifting Milky Way panorama needs the frame width for its pan.
-const pano = document.querySelector('.pano')
-if (pano) {
-  const setW = () => pano.style.setProperty('--pano-w', pano.clientWidth + 'px')
-  new ResizeObserver(setW).observe(pano)
-  setW()
-}

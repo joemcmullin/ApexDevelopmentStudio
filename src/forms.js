@@ -176,8 +176,7 @@ export function initForms() {
       if (sending || !guard()) return
       const done = () => {
         status.className = 'form-status ok'
-        status.textContent =
-          'Thank you. Your idea is on its way, and the founder will reply by email.'
+        status.textContent = 'Thank you. Your idea is on its way, and we will reply by email.'
         send.disabled = true
         back.disabled = true
       }
@@ -241,8 +240,7 @@ export function initForms() {
       const f = new FormData(form)
       const thanks = () => {
         statusEl.className = 'form-status ok'
-        statusEl.textContent =
-          'Thank you. Your message is on its way, and the founder will reply by email.'
+        statusEl.textContent = 'Thank you. Your message is on its way, and we will reply by email.'
       }
       if ((f.get('botcheck') || '').trim()) {
         thanks()

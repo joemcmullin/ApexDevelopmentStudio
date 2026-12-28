@@ -27,7 +27,7 @@
  *   the picture comes back.
  *
  * WHERE IT APPEARS
- *   The home page, in the "Studio film" section above Founder.
+ *   The home page, in the "Studio film" section above Experience.
  *
  * DEPENDS ON
  *   #filmStage in index.html, the film rules in home.css and the files in
