@@ -22,7 +22,7 @@
            header (partials/nav.html), hero with the live contour map,
            scrolling word strip, Executive advisory (#advisory), the numbers
            band, Work (#work: the HINA map, federal and military customers
-           and the "Need it built" card), Founder (#founder), the contact form (#contact), footer
+           and the "Need it built" card), the Descent film (#film), Founder (#founder), the contact form (#contact), footer
            (partials/footer.html).
          HOW TO EDIT
            - Words on the page ...... the <body> below.
@@ -267,6 +267,19 @@
    "image": "https://apexdevelopmentstudio.com/media/cc-icon.webp"
   },
   {
+   "@type": "VideoObject",
+   "@id": "https://apexdevelopmentstudio.com/#film",
+   "name": "Descent",
+   "description": "A 62-second film that falls from Earth's orbit through cloud and rainforest to a drop of water, into the atom, and back out in one camera move.",
+   "duration": "PT1M2S",
+   "uploadDate": "2026-12-28T00:00:00Z",
+   "thumbnailUrl": "https://apexdevelopmentstudio.com/media/descent/descent-poster.webp",
+   "contentUrl": "https://apexdevelopmentstudio.com/media/descent/descent-1080.mp4",
+   "creator": {
+    "@id": "https://apexdevelopmentstudio.com/#org"
+   }
+  },
+  {
    "@type": "WebPage",
    "@id": "https://apexdevelopmentstudio.com/#home",
    "url": "https://apexdevelopmentstudio.com/",
@@ -484,6 +497,32 @@
         </div>
         <a class="btn btn-ghost" href="/services/">See Build</a>
       </div>
+    </div>
+  </section>
+
+  <section id="film" class="film">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="eyebrow">Studio film</div>
+          <h2>Descent. <span class="amber">Earth to quarks in one move.</span></h2>
+        </div>
+        <p>A 62-second film by Apex Development Studio. The camera falls from orbit through cloud and rainforest to a drop of water on a leaf, then on into the atom and back out. Every frame and every sound was made in code.</p>
+      </div>
+      <div class="film-stage" id="filmStage">
+        <a class="film-open" href="/media/descent/descent-1080.mp4" data-small="/media/descent/descent-720.mp4" aria-label="Play Descent, 1 minute 2 seconds, with sound">
+          <img src="/media/descent/descent-poster-960.webp" srcset="/media/descent/descent-poster-960.webp 960w, /media/descent/descent-poster.webp 1920w" sizes="(max-width: 1240px) 94vw, 1180px" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+          <span class="film-play" aria-hidden="true"></span>
+          <span class="film-cap" aria-hidden="true"><b>Play the film</b><small>1:02 · with sound</small></span>
+        </a>
+      </div>
+      <ol class="film-strip" aria-label="What the film passes through">
+        <li><img src="/media/descent/descent-earth.webp" alt="" width="480" height="270" loading="lazy" decoding="async"><span>Earth</span></li>
+        <li><img src="/media/descent/descent-rainforest.webp" alt="" width="480" height="270" loading="lazy" decoding="async"><span>Rainforest</span></li>
+        <li><img src="/media/descent/descent-leaf.webp" alt="" width="480" height="270" loading="lazy" decoding="async"><span>Leaf</span></li>
+        <li><img src="/media/descent/descent-water.webp" alt="" width="480" height="270" loading="lazy" decoding="async"><span>Water</span></li>
+        <li><img src="/media/descent/descent-nucleus.webp" alt="" width="480" height="270" loading="lazy" decoding="async"><span>Nucleus</span></li>
+      </ol>
     </div>
   </section>
 
